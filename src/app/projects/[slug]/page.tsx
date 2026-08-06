@@ -132,7 +132,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </div>
 
         <div className="mt-10 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <Button asChild className="w-full sm:w-auto">
+          {project.liveUrl ? (
+            <Button asChild className="w-full sm:w-auto">
+              <Link href={project.liveUrl}>Open live demo</Link>
+            </Button>
+          ) : null}
+          <Button asChild variant={project.liveUrl ? "outline" : "default"} className="w-full sm:w-auto">
             <Link href="/#contact">Discuss this work</Link>
           </Button>
           <Button asChild variant="outline" className="w-full sm:w-auto">

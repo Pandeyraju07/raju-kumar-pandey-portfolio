@@ -31,6 +31,7 @@ export const PROJECTS: Project[] = [
     ],
     featured: true,
     mediaLayout: "phone",
+    liveUrl: "/demos/hrms",
     caseStudy: {
       problem:
         "Enterprise teams needed a unified HR platform covering onboarding through payroll with secure access for multiple roles and mobile self-service.",
@@ -80,6 +81,7 @@ export const PROJECTS: Project[] = [
     ],
     featured: true,
     mediaLayout: "phone",
+    liveUrl: "/demos/prepaid",
     caseStudy: {
       problem:
         "Businesses required reliable prepaid card issuance, wallet loading, and lifecycle operations with asynchronous approvals and third-party provider integration.",
@@ -104,21 +106,19 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    id: "enterprise-android-apps",
-    slug: "enterprise-android-applications",
-    title: "Enterprise Android Applications",
+    id: "emerald-loans-app",
+    slug: "emerald-loans-app",
+    title: "Emerald Loans",
     summary:
-      "Emerald NBFC Loan Android app — OTP login, eligibility checks, EMI calculator, operations dashboard, and role management.",
+      "NBFC loan Android app — OTP login, eligibility checks, EMI calculator, and application tracking.",
     description:
-      "Designed and developed Android applications for HRMS, Expense Management, Prepaid Card, and NBFC Loan platforms using modern Android architecture. The loan experience includes OTP-based login, eligibility forms, EMI planning, operations summary for administrators, and internal role/access management.",
+      "Designed and developed the Emerald Loans Android experience for borrowers using modern MVVM architecture. Flows include OTP-based login, eligibility forms, application tracking, and an interactive EMI calculator with principal and interest breakdown.",
     coverImage: "/images/projects/android/android-home.png",
     gallery: [
       "/images/projects/android/android-login.png",
       "/images/projects/android/android-home.png",
       "/images/projects/android/android-eligibility.png",
       "/images/projects/android/android-emi.png",
-      "/images/projects/android/android-operations.png",
-      "/images/projects/android/android-roles.png",
     ],
     technologies: [
       "Kotlin",
@@ -132,26 +132,75 @@ export const PROJECTS: Project[] = [
     ],
     featured: true,
     mediaLayout: "phone",
+    liveUrl: "/demos/emerald-loans",
     caseStudy: {
       problem:
-        "Multiple enterprise domains needed consistent, reliable mobile experiences with secure API integration and maintainable UI architecture.",
+        "Borrowers needed a clear mobile path from eligibility to EMI planning with secure OTP onboarding.",
       solution:
-        "Built reusable Material Design 3 components and MVVM-based Android modules with Retrofit, Coroutines, session management, and offline validation.",
+        "Built a Material Design 3 loan client with MVVM, Retrofit, and Coroutines for eligibility, tracking, and EMI simulation against Spring Boot APIs.",
       architecture:
-        "MVVM with Repository Pattern, ViewModel, LiveData, Coroutines, and Retrofit; reusable UI components shared across HRMS, Expense, Prepaid Card, and NBFC Loan modules.",
+        "MVVM with Repository Pattern, ViewModel, LiveData, Coroutines, and Retrofit against NBFC loan backend services.",
       challenges: [
-        "Keeping UI consistency across multiple product modules",
-        "Managing secure sessions and real-time synchronization",
-        "Balancing responsiveness with clean architecture boundaries",
+        "Keeping eligibility and EMI UX simple while staying accurate",
+        "Managing secure OTP sessions across loan flows",
+        "Aligning Android contracts with backend validation rules",
       ],
-      role: "Android developer — UI systems, API integration, and architecture",
+      role: "Android developer — loan UX, API integration, and architecture",
       features: [
         "OTP login and secure mobile onboarding",
         "Loan eligibility form and application tracking",
         "Interactive EMI calculator with principal/interest breakdown",
+        "Home dashboard for loan status overview",
+        "MVVM + Repository Pattern with Material Design 3",
+      ],
+    },
+  },
+  {
+    id: "nbfc-admin-app",
+    slug: "nbfc-admin-app",
+    title: "NBFC Admin",
+    summary:
+      "Admin Android console for NBFC operations dashboards and role-based access control.",
+    description:
+      "Built the NBFC Admin Android console for internal teams — operations summaries, module-level access controls, and role management for administrators operating the loan platform.",
+    coverImage: "/images/projects/android/android-operations.png",
+    gallery: [
+      "/images/projects/android/android-operations.png",
+      "/images/projects/android/android-roles.png",
+      "/images/projects/android/android-home.png",
+      "/images/projects/android/android-login.png",
+    ],
+    technologies: [
+      "Kotlin",
+      "Jetpack Compose",
+      "MVVM",
+      "Retrofit",
+      "Coroutines",
+      "RBAC",
+      "Material Design 3",
+    ],
+    featured: true,
+    mediaLayout: "phone",
+    liveUrl: "/demos/nbfc-admin",
+    caseStudy: {
+      problem:
+        "NBFC operations teams needed a mobile admin surface for summaries and role/access management.",
+      solution:
+        "Delivered an admin Android client with operations dashboards and RBAC-aware role management integrated with backend authorization.",
+      architecture:
+        "MVVM Android admin client consuming secured admin APIs with role-aware modules and Material Design 3 components.",
+      challenges: [
+        "Exposing admin capabilities safely on mobile",
+        "Keeping role permissions consistent with backend RBAC",
+        "Presenting dense operations data clearly on phone screens",
+      ],
+      role: "Android developer — admin UX, roles, and API integration",
+      features: [
         "Operations summary dashboard for administrators",
         "Role management with module-level access controls",
-        "MVVM + Repository Pattern with Material Design 3",
+        "Secure admin login flows",
+        "Material Design 3 admin UI system",
+        "MVVM + Retrofit integration with loan platform APIs",
       ],
     },
   },

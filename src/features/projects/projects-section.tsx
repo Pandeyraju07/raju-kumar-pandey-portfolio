@@ -76,8 +76,20 @@ export function ProjectsSection() {
                         ))}
                       </div>
 
-                      <div className="mt-6 sm:mt-8">
-                        <Button asChild className="w-full sm:w-auto">
+                      <div className="mt-6 flex w-full flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
+                        {project.liveUrl ? (
+                          <Button asChild className="w-full sm:w-auto">
+                            <Link href={project.liveUrl}>
+                              Live demo
+                              <ArrowUpRight className="size-4" />
+                            </Link>
+                          </Button>
+                        ) : null}
+                        <Button
+                          asChild
+                          variant={project.liveUrl ? "outline" : "default"}
+                          className="w-full sm:w-auto"
+                        >
                           <Link href={`/projects/${project.slug}`}>
                             View case study
                             <ArrowUpRight className="size-4" />

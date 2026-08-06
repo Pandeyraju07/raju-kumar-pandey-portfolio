@@ -8,4 +8,5 @@ export {
 export { SKILLS, SKILL_CATEGORY_LABELS } from "./skills";
 export { EXPERIENCE } from "./experience";
 export { PROJECTS, getProjectBySlug } from "./projects";
+export { APP_DEMOS, getDemoBySlug } from "./demos";
 export { ACHIEVEMENTS } from "./achievements";
