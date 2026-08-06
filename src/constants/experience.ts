@@ -1,0 +1,40 @@
+import type { ExperienceItem } from "@/types";
+
+export const EXPERIENCE: ExperienceItem[] = [
+  {
+    id: "emerald-backend",
+    role: "Java Backend Developer",
+    company: "Emerald Business Ventures Pvt. Ltd.",
+    location: "Noida, Uttar Pradesh",
+    startDate: "May 2025",
+    endDate: "Present",
+    current: true,
+    technologies: [
+      "Java 17",
+      "Spring Boot",
+      "Spring Security",
+      "Hibernate",
+      "Spring Data JPA",
+      "RabbitMQ",
+      "MySQL",
+      "Docker",
+      "JWT",
+      "JUnit 5",
+      "Mockito",
+      "Bitbucket",
+      "ELK Stack",
+    ],
+    achievements: [
+      "Developed and maintained 100+ REST APIs supporting HRMS, Expense Management, Prepaid Card Management, Fleet Card Management, Wallet Management, and Business Entity modules used in enterprise applications.",
+      "Designed secure authentication and authorization mechanisms using JWT, Role-Based Access Control (RBAC), request validation, audit logging, and centralized exception handling to improve application security.",
+      "Built scalable backend services for employee management, payroll, attendance, leave management, card lifecycle operations, merchant onboarding, and business configuration workflows.",
+      "Optimized database performance by improving SQL queries, refining JPA repository implementations, and reducing unnecessary database operations for high-volume transactions.",
+      "Developed asynchronous processing workflows using RabbitMQ to handle approval pipelines, notifications, transaction events, and communication between backend services.",
+      "Integrated multiple third-party enterprise APIs and created reusable service components that simplified future feature development and reduced duplicate implementation.",
+      "Collaborated with Android developers to design backend APIs consumed by Kotlin-based mobile applications, ensuring secure authentication and consistent data synchronization.",
+      "Wrote unit tests using JUnit 5 and Mockito, validated APIs through Postman, participated in code reviews, and resolved production issues to improve software quality and application stability.",
+      "Worked in Agile Scrum teams using Git, Bitbucket, Docker, CI/CD pipelines, and ELK Stack while contributing to sprint planning, feature delivery, production deployments, and application support.",
+      "Partnered with Product Managers, QA Engineers, Frontend Developers, Android Developers, and UI/UX Designers to deliver scalable enterprise software within project timelines.",
+    ],
+  },
+];
