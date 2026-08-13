@@ -10,6 +10,8 @@ export const PROFILE = {
   ] as const,
   headline:
     "Building scalable enterprise backends and modern Android experiences.",
+  motto:
+    "Clean architecture, secure APIs, and polished product delivery — every sprint.",
   summary:
     "Java Backend Developer with over one year of experience building scalable enterprise applications using Java 17, Spring Boot, Spring Security, Hibernate, Spring Data JPA, REST APIs, RabbitMQ, and MySQL. Experienced in developing secure backend services, designing business modules, integrating third-party APIs, and optimizing application performance.",
   aboutExtended:

@@ -72,7 +72,7 @@ export function SkillsSection() {
             whileHover={{ y: -4 }}
             className={cn(
               "group relative overflow-hidden rounded-2xl border border-white/8 bg-surface/55 p-4 backdrop-blur-xl",
-              skill.highlight && "border-primary/25",
+              skill.highlight && "border-primary/30",
             )}
           >
             <div
@@ -80,7 +80,7 @@ export function SkillsSection() {
               className="absolute inset-0 opacity-0 transition group-hover:opacity-100"
               style={{
                 background:
-                  "radial-gradient(circle at top right, rgba(59,130,246,0.18), transparent 55%)",
+                  "radial-gradient(circle at top right, rgba(98,65,232,0.22), transparent 55%)",
               }}
             />
             <div className="relative">
@@ -89,7 +89,7 @@ export function SkillsSection() {
                   {SKILL_CATEGORY_LABELS[skill.category]}
                 </span>
                 {skill.highlight ? (
-                  <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] text-primary">
+                  <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] text-primary-soft">
                     Core
                   </span>
                 ) : null}

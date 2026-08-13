@@ -9,15 +9,15 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-white shadow-[0_0_0_1px_rgba(59,130,246,0.35),0_10px_30px_-12px_rgba(59,130,246,0.65)] hover:-translate-y-0.5 hover:brightness-110",
+          "bg-gradient-to-r from-primary to-primary-bright text-white shadow-[0_0_40px_rgba(98,65,232,0.35)] hover:-translate-y-0.5 hover:shadow-[0_0_48px_rgba(98,65,232,0.55)] hover:brightness-110",
         secondary:
-          "bg-secondary/20 text-foreground border border-secondary/40 hover:bg-secondary/30 hover:-translate-y-0.5",
+          "bg-primary/15 text-foreground border border-primary/35 hover:bg-primary/25 hover:-translate-y-0.5",
         outline:
-          "border border-border bg-surface/40 text-foreground backdrop-blur-md hover:border-primary/50 hover:bg-surface/70",
-        ghost: "text-muted hover:bg-surface/60 hover:text-foreground",
+          "border border-primary/35 bg-white/[0.03] text-foreground backdrop-blur-md hover:border-primary-soft/60 hover:bg-primary/10",
+        ghost: "text-muted hover:bg-white/[0.05] hover:text-foreground",
         accent:
-          "bg-accent text-background shadow-[0_10px_30px_-12px_rgba(6,182,212,0.65)] hover:-translate-y-0.5 hover:brightness-110",
-        link: "rounded-none text-primary underline-offset-4 hover:underline",
+          "bg-accent text-background shadow-[0_10px_30px_-12px_rgba(56,189,248,0.55)] hover:-translate-y-0.5 hover:brightness-110",
+        link: "rounded-none text-primary-soft underline-offset-4 hover:underline",
       },
       size: {
         default: "h-11 px-5 py-2",

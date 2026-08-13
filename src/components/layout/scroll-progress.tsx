@@ -27,7 +27,7 @@ export function ScrollProgress() {
     >
       <motion.div
         className={cn(
-          "h-full origin-left bg-gradient-to-r from-primary via-secondary to-accent",
+          "h-full origin-left bg-gradient-to-r from-primary via-primary-soft to-accent",
         )}
         style={{
           scaleX: progress,

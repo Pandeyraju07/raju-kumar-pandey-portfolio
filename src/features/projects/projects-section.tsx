@@ -36,7 +36,7 @@ export function ProjectsSection() {
                 <article
                   className={cn(
                     "group overflow-hidden rounded-[1.5rem] border border-white/8 bg-surface/50 backdrop-blur-xl sm:rounded-[2rem]",
-                    "transition duration-500 hover:border-primary/25 hover:shadow-[0_30px_80px_-40px_rgba(59,130,246,0.45)]",
+                    "transition duration-500 hover:border-primary/30 hover:shadow-[0_30px_80px_-40px_rgba(98,65,232,0.5)]",
                   )}
                 >
                   <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
@@ -44,7 +44,7 @@ export function ProjectsSection() {
                       className={cn(
                         "relative flex min-h-[240px] items-center justify-center overflow-hidden py-8 sm:min-h-[300px] sm:py-10 md:min-h-[340px] lg:min-h-[360px]",
                         isPhone &&
-                          "bg-[radial-gradient(circle_at_top,rgba(59,130,246,0.16),transparent_55%),linear-gradient(180deg,#0b1220,#030712)]",
+                          "bg-[radial-gradient(circle_at_top,rgba(98,65,232,0.2),transparent_55%),linear-gradient(180deg,#12122a,#070711)]",
                       )}
                     >
                       {isPhone ? (
@@ -60,8 +60,8 @@ export function ProjectsSection() {
                     </div>
 
                     <div className="flex flex-col justify-center p-5 sm:p-7 md:p-8 lg:p-10">
-                      <p className="font-mono text-[10px] tracking-[0.22em] text-accent uppercase sm:text-[11px] sm:tracking-[0.25em]">
-                        Case study 0{index + 1}
+                      <p className="font-mono text-[10px] tracking-[0.22em] text-primary-soft uppercase sm:text-[11px] sm:tracking-[0.25em]">
+                        Featured Project 0{index + 1}
                       </p>
                       <h3 className="mt-2 font-heading text-xl font-semibold text-foreground sm:mt-3 sm:text-2xl md:text-3xl">
                         {project.title}

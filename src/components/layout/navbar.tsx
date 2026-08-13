@@ -7,7 +7,6 @@ import { Mail, Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "@/constants";
 import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/button";
-import { GitHubIcon, LinkedInIcon, MagneticButton } from "@/components/shared";
 import { useActiveSection } from "@/hooks/use-active-section";
 import { useLockBody } from "@/hooks/use-lock-body";
 import { cn } from "@/lib/utils";
@@ -21,7 +20,7 @@ export function Navbar() {
 
   useEffect(() => {
     function onScroll() {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 18);
     }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -36,34 +35,33 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  function handleNavClick() {
-    setOpen(false);
-  }
-
   return (
     <>
-      <header
-        className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-          scrolled
-            ? "border-b border-white/5 bg-background/70 shadow-[0_10px_40px_-24px_rgba(0,0,0,0.85)] backdrop-blur-xl"
-            : "bg-transparent",
-        )}
-      >
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)] sm:h-16 sm:px-6 md:h-[4.25rem] lg:px-10 xl:max-w-7xl">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 pt-[max(0.75rem,env(safe-area-inset-top))]">
+        <div
+          className={cn(
+            "pointer-events-auto mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 rounded-full border px-3 transition-all duration-300 sm:h-16 sm:px-4",
+            scrolled
+              ? "border-white/10 bg-[#0d0d1a]/75 shadow-[0_18px_60px_-28px_rgba(0,0,0,0.9)] backdrop-blur-xl"
+              : "border-transparent bg-transparent",
+          )}
+        >
           <Link
             href="#hero"
-            className="group min-w-0 font-heading text-sm font-semibold tracking-tight text-foreground sm:text-base"
-            onClick={handleNavClick}
+            className="shrink-0 px-2 font-heading text-sm font-black tracking-tight sm:text-base"
+            onClick={() => setOpen(false)}
           >
-            <span className="gradient-text">Raju</span>
-            <span className="hidden text-muted transition group-hover:text-foreground sm:inline">
-              {" "}
-              Kumar Pandey
-            </span>
+            <span className="text-foreground">Raju</span>{" "}
+            <span className="text-primary-soft">Pandey</span>
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+          <nav
+            className={cn(
+              "absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-white/8 bg-white/[0.03] px-1.5 py-1.5 backdrop-blur-xl lg:flex",
+              scrolled ? "opacity-100" : "opacity-100",
+            )}
+            aria-label="Primary"
+          >
             {NAV_ITEMS.map((item) => {
               const sectionId = item.href.replace("#", "");
               const isActive = activeSection === sectionId;
@@ -81,7 +79,7 @@ export function Navbar() {
                   {isActive ? (
                     <motion.span
                       layoutId="nav-active"
-                      className="absolute inset-x-2 -bottom-0.5 h-px bg-gradient-to-r from-primary via-secondary to-accent"
+                      className="absolute inset-0 -z-10 rounded-full bg-primary/20"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   ) : null}
@@ -91,29 +89,19 @@ export function Navbar() {
           </nav>
 
           <div className="hidden items-center gap-2 lg:flex">
-            <MagneticButton>
-              <Button asChild variant="outline" size="sm">
-                <Link href={siteConfig.links.resume} target="_blank" rel="noreferrer">
-                  Resume
-                </Link>
-              </Button>
-            </MagneticButton>
-            <MagneticButton>
-              <Button asChild size="sm">
-                <Link href="#contact">Hire me</Link>
-              </Button>
-            </MagneticButton>
+            <Button asChild size="sm" className="rounded-full px-5">
+              <Link href="#contact">Hire Me</Link>
+            </Button>
           </div>
 
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface/50 text-foreground lg:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-full border border-white/10 text-foreground lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen((value) => !value)}
+            onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
         </div>
       </header>
@@ -121,94 +109,40 @@ export function Navbar() {
       <AnimatePresence>
         {open ? (
           <motion.div
-            id="mobile-menu"
-            className="fixed inset-0 z-40 lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            className="fixed inset-0 z-40 bg-[#070711]/85 backdrop-blur-xl lg:hidden"
           >
-            <button
-              type="button"
-              className="absolute inset-0 bg-background/80 backdrop-blur-md"
-              aria-label="Close menu overlay"
-              onClick={() => setOpen(false)}
-            />
             <motion.nav
-              aria-label="Mobile"
-              initial={{ y: -24, opacity: 0 }}
+              initial={{ y: -12, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -16, opacity: 0 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-3 top-[4.5rem] max-h-[min(80vh,640px)] overflow-y-auto rounded-3xl border border-white/10 bg-surface/95 p-4 shadow-2xl backdrop-blur-xl sm:inset-x-4 sm:p-5"
+              exit={{ y: -8, opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="mx-auto mt-24 flex w-[min(92vw,28rem)] flex-col gap-2 rounded-3xl border border-white/10 bg-surface/90 p-4 shadow-2xl"
+              aria-label="Mobile"
             >
-              <div className="flex flex-col gap-1">
-                {NAV_ITEMS.map((item) => {
-                  const sectionId = item.href.replace("#", "");
-                  const isActive = activeSection === sectionId;
-
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={handleNavClick}
-                      className={cn(
-                        "rounded-2xl px-4 py-3 text-base transition",
-                        isActive
-                          ? "bg-primary/15 text-foreground"
-                          : "text-muted hover:bg-white/5 hover:text-foreground",
-                      )}
-                    >
-                      {item.label}
-                    </Link>
-                  );
-                })}
-              </div>
-
-              <div className="mt-5 grid grid-cols-2 gap-3">
-                <Button asChild variant="outline">
-                  <Link
-                    href={siteConfig.links.resume}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={handleNavClick}
-                  >
-                    Resume
-                  </Link>
-                </Button>
-                <Button asChild>
-                  <Link href="#contact" onClick={handleNavClick}>
-                    Hire me
-                  </Link>
-                </Button>
-              </div>
-
-              <div className="mt-5 flex items-center justify-center gap-3">
+              {NAV_ITEMS.map((item) => (
                 <Link
-                  href={siteConfig.links.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="GitHub"
-                  className="rounded-full border border-border p-2.5 text-muted transition hover:text-foreground"
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="rounded-2xl px-4 py-3 text-base text-foreground/90 transition hover:bg-primary/15"
                 >
-                  <GitHubIcon className="size-4" />
+                  {item.label}
                 </Link>
-                <Link
-                  href={siteConfig.links.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="LinkedIn"
-                  className="rounded-full border border-border p-2.5 text-muted transition hover:text-foreground"
-                >
-                  <LinkedInIcon className="size-4" />
+              ))}
+              <Button asChild className="mt-2 w-full">
+                <Link href="#contact" onClick={() => setOpen(false)}>
+                  Hire Me
                 </Link>
-                <Link
-                  href={siteConfig.links.email}
-                  aria-label="Email"
-                  className="rounded-full border border-border p-2.5 text-muted transition hover:text-foreground"
-                >
+              </Button>
+              <Button asChild variant="outline" className="w-full">
+                <Link href={siteConfig.links.email} onClick={() => setOpen(false)}>
                   <Mail className="size-4" />
+                  Email
                 </Link>
-              </div>
+              </Button>
             </motion.nav>
           </motion.div>
         ) : null}

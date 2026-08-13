@@ -12,14 +12,14 @@ export function Footer() {
       <Container className="flex flex-col gap-8 sm:gap-10 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-md">
           <p className="font-heading text-xl font-semibold text-foreground sm:text-2xl">
-            Let’s build something <span className="gradient-text">reliable</span>.
+            Let’s build something <span className="gradient-text-bright">reliable</span>.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            Open to Java Backend, Spring Boot, and Android opportunities.
+            Your vision, engineered with Spring Boot & Android craftsmanship.
           </p>
           <div className="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
             <Button asChild className="w-full sm:w-auto">
-              <Link href="#contact">Start a conversation</Link>
+              <Link href="#contact">Hire Me</Link>
             </Button>
             <Button asChild variant="outline" className="w-full sm:w-auto">
               <Link href={siteConfig.links.resume} target="_blank" rel="noreferrer">
@@ -67,7 +67,7 @@ export function Footer() {
 
       <Container className="mt-12 border-t border-white/5 pt-6">
         <p className="text-xs text-muted">
-          © {year} {siteConfig.name}. Built with Next.js & TypeScript.
+          © {year} {siteConfig.name} · Made with Next.js & Tailwind CSS
         </p>
       </Container>
     </footer>

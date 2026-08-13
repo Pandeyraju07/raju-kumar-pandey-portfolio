@@ -1,203 +1,176 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowRight, FileDown } from "lucide-react";
-import { PROFILE, PROJECTS, SECTION_IDS } from "@/constants";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowDown, ExternalLink, FileDown } from "lucide-react";
+import { ABOUT_STATS, PROFILE, SECTION_IDS } from "@/constants";
 import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/button";
-import {
-  Container,
-  GitHubIcon,
-  GradientOrb,
-  MagneticButton,
-  ParallaxLayer,
-  PhoneFrame,
-} from "@/components/shared";
-import { motionTokens } from "@/config/design-tokens";
+import { MagneticButton } from "@/components/shared";
 
-const showcase = PROJECTS.slice(0, 3);
-const mobileShowcase = PROJECTS[0];
+function RotatingTitle({ titles }: { titles: readonly string[] }) {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setIndex((i) => (i + 1) % titles.length);
+    }, 3000);
+    return () => clearInterval(id);
+  }, [titles]);
+
+  return (
+    <div className="relative mx-auto h-[1.35em] max-w-4xl overflow-hidden">
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={titles[index]}
+          initial={{ y: 48, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -48, opacity: 0 }}
+          transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
+          className="absolute inset-0 flex items-center justify-center bg-gradient-to-r from-primary-bright via-accent to-primary-soft bg-clip-text text-transparent"
+        >
+          {titles[index]}
+        </motion.span>
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function HeroStat({ value, label }: { value: string; label: string }) {
+  return (
+    <div className="px-4 text-center">
+      <div className="text-2xl font-bold text-primary-soft md:text-3xl">{value}</div>
+      <div className="mt-0.5 text-xs text-muted">{label}</div>
+    </div>
+  );
+}
 
 export function HeroSection() {
-  const prefersReducedMotion = useReducedMotion();
+  const heroStats = [
+    { value: ABOUT_STATS[0].value, label: "REST APIs shipped" },
+    { value: ABOUT_STATS[3].value, label: "Years experience" },
+    { value: ABOUT_STATS[1].value, label: "DSA problems" },
+  ];
 
   return (
     <section
       id={SECTION_IDS.hero}
-      className="relative flex min-h-[100svh] items-center overflow-hidden pt-20 pb-12 sm:pt-24 sm:pb-16"
+      className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-4 text-center"
     >
-      <div aria-hidden className="bg-hero-glow pointer-events-none absolute inset-0" />
-      <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 opacity-40" />
-      <ParallaxLayer speed={0.06} className="pointer-events-none absolute inset-0">
-        <GradientOrb
-          className="-top-10 left-0 size-[18rem] opacity-70 sm:size-[26rem] sm:opacity-80"
-          color="primary"
-        />
-        <GradientOrb
-          className="right-0 bottom-10 size-[16rem] opacity-60 sm:size-[22rem] sm:opacity-70"
-          color="secondary"
-        />
-      </ParallaxLayer>
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="absolute top-0 left-1/2 h-[500px] w-full max-w-[860px] -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(98,65,232,0.22)_0%,transparent_70%)]" />
+      </div>
 
-      <Container className="relative z-10" width="wide">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 xl:gap-16">
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: motionTokens.duration.slow, ease: motionTokens.easeOut }}
-            className="mx-auto max-w-2xl text-center lg:mx-0 lg:text-left"
-          >
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 backdrop-blur-md sm:mb-6">
-              <span className="size-1.5 rounded-full bg-success shadow-[0_0_12px_rgba(34,197,94,0.8)]" />
-              <p className="font-mono text-[10px] tracking-[0.16em] text-muted uppercase sm:text-[11px] sm:tracking-[0.18em]">
-                Open to Backend & Android roles
-              </p>
-            </div>
+      <div className="relative z-10 mx-auto max-w-5xl pt-20 pb-24 sm:pt-24">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1, duration: 0.6 }}
+          className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-medium text-primary-soft"
+        >
+          <span className="size-1.5 animate-pulse-glow rounded-full bg-primary-bright" />
+          {PROFILE.availability}
+        </motion.div>
 
-            <h1 className="font-heading text-[2.15rem] leading-[1.08] font-semibold tracking-tight text-foreground xs:text-[2.4rem] sm:text-5xl md:text-6xl lg:text-[3.75rem] xl:text-[4.25rem]">
-              <span className="block text-muted">Hi, I&apos;m</span>
-              <span className="gradient-text mt-1 block break-words">{PROFILE.name}</span>
-            </h1>
-
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted sm:mt-5 sm:text-lg md:text-xl lg:mx-0">
-              {PROFILE.headline}
-            </p>
-
-            <div className="mt-6 flex flex-wrap justify-center gap-2 sm:mt-8 lg:justify-start">
-              {["Java 17", "Spring Boot", "Kotlin", "RabbitMQ"].map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-white/10 bg-surface/60 px-3 py-1 font-mono text-[11px] text-foreground/80 sm:text-xs"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-
-            <div className="mt-8 flex w-full flex-col items-stretch gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center lg:justify-start">
-              <MagneticButton className="w-full sm:w-auto">
-                <Button asChild size="lg" className="w-full sm:w-auto">
-                  <Link href={`#${SECTION_IDS.projects}`}>
-                    View work
-                    <ArrowRight className="size-4" />
-                  </Link>
-                </Button>
-              </MagneticButton>
-              <MagneticButton className="w-full sm:w-auto">
-                <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
-                  <Link href={siteConfig.links.resume} target="_blank" rel="noreferrer">
-                    <FileDown className="size-4" />
-                    Resume
-                  </Link>
-                </Button>
-              </MagneticButton>
-              <Link
-                href={siteConfig.links.github}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                className="mx-auto inline-flex size-11 items-center justify-center rounded-full border border-white/10 text-muted transition hover:border-primary/40 hover:text-foreground sm:mx-0"
-              >
-                <GitHubIcon className="size-4" />
-              </Link>
-            </div>
-          </motion.div>
-
-          {/* Mobile / tablet single phone */}
-          {mobileShowcase ? (
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                delay: 0.1,
-                duration: motionTokens.duration.slow,
-                ease: motionTokens.easeOut,
-              }}
-              className="relative mx-auto w-full max-w-[220px] sm:max-w-[240px] lg:hidden"
-            >
-              <div
-                aria-hidden
-                className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.2),transparent_65%)] blur-2xl"
-              />
-              <PhoneFrame
-                src={mobileShowcase.coverImage}
-                alt={mobileShowcase.title}
-                className="relative w-full"
-                sizes="240px"
-                priority
-              />
-            </motion.div>
-          ) : null}
-
-          {/* Desktop phone stack */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 28, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{
-              delay: 0.12,
-              duration: motionTokens.duration.slow,
-              ease: motionTokens.easeOut,
-            }}
-            className="relative mx-auto hidden w-full max-w-md lg:block xl:max-w-lg"
-          >
-            <div
-              aria-hidden
-              className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.22),transparent_65%)] blur-2xl"
-            />
-            <div className="relative flex items-end justify-center gap-3 xl:gap-4">
-              {showcase.map((project, index) => (
-                <div
-                  key={project.id}
-                  className={
-                    index === 1
-                      ? "relative z-10 w-[42%] -translate-y-4"
-                      : index === 0
-                        ? "relative w-[30%] translate-y-6 opacity-80"
-                        : "relative w-[30%] translate-y-8 opacity-70"
-                  }
-                >
-                  <div className="overflow-hidden rounded-[1.35rem] border border-white/15 bg-[#0a0f1c] p-1.5 shadow-[0_30px_80px_-28px_rgba(0,0,0,0.95)]">
-                    <div className="mb-1.5 flex justify-center">
-                      <span className="h-1 w-10 rounded-full bg-white/15" />
-                    </div>
-                    <div className="relative aspect-[9/19] overflow-hidden rounded-[1rem]">
-                      <Image
-                        src={project.coverImage}
-                        alt={project.title}
-                        fill
-                        unoptimized
-                        className="object-cover object-top"
-                        sizes="(min-width: 1280px) 200px, 180px"
-                        priority={index === 1}
-                      />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
+        <motion.h1
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
+          className="mb-4 font-heading text-4xl font-black tracking-tight text-foreground sm:text-6xl md:text-7xl lg:text-8xl"
+        >
+          Hi, I&apos;m{" "}
+          <span className="gradient-text-bright">{PROFILE.name}</span>
+        </motion.h1>
 
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.7, duration: 0.7 }}
-          className="mt-12 flex justify-center sm:mt-16 lg:mt-20"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.35, duration: 0.6 }}
+          className="mb-6 font-heading text-xl font-bold sm:text-3xl md:text-4xl lg:text-5xl"
         >
-          <Link
-            href={`#${SECTION_IDS.about}`}
-            className="group inline-flex flex-col items-center gap-2 text-[11px] tracking-[0.28em] text-muted uppercase transition hover:text-foreground"
-            aria-label="Scroll to about section"
-          >
-            Scroll
-            <span className="flex h-10 w-6 items-start justify-center rounded-full border border-border pt-1.5">
-              <ArrowDown className="size-3 animate-bounce" />
-            </span>
-          </Link>
+          <RotatingTitle titles={PROFILE.roles} />
         </motion.div>
-      </Container>
+
+        <motion.p
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5, duration: 0.6 }}
+          className="mx-auto mb-4 max-w-2xl text-base text-muted md:text-lg"
+        >
+          {PROFILE.headline}
+        </motion.p>
+
+        <motion.p
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6, duration: 0.6 }}
+          className="mx-auto mb-10 max-w-xl text-sm text-muted-dim italic"
+        >
+          &ldquo;{PROFILE.motto}&rdquo;
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.7, duration: 0.6 }}
+          className="mb-12 flex flex-wrap items-center justify-center gap-3 sm:mb-16 sm:gap-4"
+        >
+          <MagneticButton>
+            <Button asChild size="lg">
+              <Link href={`#${SECTION_IDS.projects}`}>
+                View My Work
+                <ExternalLink className="size-4" />
+              </Link>
+            </Button>
+          </MagneticButton>
+          <MagneticButton>
+            <Button asChild variant="outline" size="lg">
+              <Link href={siteConfig.links.resume} target="_blank" rel="noreferrer">
+                Download Resume
+                <FileDown className="size-4" />
+              </Link>
+            </Button>
+          </MagneticButton>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.85, duration: 0.7 }}
+          className="flex flex-wrap items-center justify-center gap-6 border-t border-white/5 pt-8 md:gap-0"
+        >
+          {heroStats.map((stat, index) => (
+            <div key={stat.label} className="flex items-center">
+              {index > 0 ? (
+                <div className="mx-6 hidden h-10 w-px bg-white/10 md:mx-10 md:block" aria-hidden />
+              ) : null}
+              <HeroStat value={stat.value} label={stat.label} />
+            </div>
+          ))}
+        </motion.div>
+      </div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.3, duration: 0.6 }}
+        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
+      >
+        <Link
+          href={`#${SECTION_IDS.about}`}
+          className="flex flex-col items-center gap-2 text-muted-dim transition-colors hover:text-primary-soft"
+          aria-label="Scroll to about"
+        >
+          <span className="text-[11px] tracking-[0.28em] uppercase">Scroll</span>
+          <motion.span
+            animate={{ y: [0, 6, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <ArrowDown className="size-4" />
+          </motion.span>
+        </Link>
+      </motion.div>
     </section>
   );
 }

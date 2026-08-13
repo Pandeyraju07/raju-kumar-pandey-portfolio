@@ -26,7 +26,7 @@ export function SectionHeading({
       )}
     >
       {eyebrow ? (
-        <p className="mb-2 font-mono text-[10px] tracking-[0.24em] text-accent uppercase sm:mb-3 sm:text-xs sm:tracking-[0.28em]">
+        <p className="mb-2 font-mono text-[10px] tracking-[0.24em] text-primary-soft uppercase sm:mb-3 sm:text-xs sm:tracking-[0.28em]">
           {eyebrow}
         </p>
       ) : null}
