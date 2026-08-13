@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { existsSync } from "node:fs";
-import path from "node:path";
-import { ArrowLeft, Download, ExternalLink } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import { APP_DEMOS, getDemoBySlug } from "@/constants/demos";
 import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/button";
 import { Container, TechChip } from "@/components/shared";
 import { InteractivePhoneDemo } from "@/features/demos/interactive-phone-demo";
+import { ApkDownloadButton } from "@/features/demos/apk-download-button";
+import { getApkUrl } from "@/server/apk-registry";
 
 type DemoPageProps = {
   params: Promise<{ slug: string }>;
@@ -37,18 +37,12 @@ export async function generateMetadata({
   };
 }
 
-function apkAvailable(apkPath?: string) {
-  if (!apkPath) return false;
-  if (/^https?:\/\//i.test(apkPath)) return true;
-  return existsSync(path.join(process.cwd(), "public", apkPath));
-}
-
 export default async function DemoPage({ params }: DemoPageProps) {
   const { slug } = await params;
   const demo = getDemoBySlug(slug);
   if (!demo) notFound();
 
-  const canDownload = apkAvailable(demo.apkPath);
+  const canDownload = Boolean(demo.hasApkDownload && getApkUrl(demo.slug));
 
   return (
     <main className="pb-24">
@@ -77,19 +71,7 @@ export default async function DemoPage({ params }: DemoPageProps) {
           </div>
 
           <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            {canDownload && demo.apkPath ? (
-              <Button asChild size="lg" className="w-full sm:w-auto">
-                <a
-                  href={demo.apkPath}
-                  download={demo.apkPath.startsWith("http") ? undefined : true}
-                  target={demo.apkPath.startsWith("http") ? "_blank" : undefined}
-                  rel={demo.apkPath.startsWith("http") ? "noreferrer" : undefined}
-                >
-                  <Download className="size-4" />
-                  Download APK
-                </a>
-              </Button>
-            ) : null}
+            {canDownload ? <ApkDownloadButton slug={demo.slug} appTitle={demo.title} /> : null}
             {demo.relatedProjectSlug ? (
               <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
                 <Link href={`/projects/${demo.relatedProjectSlug}`}>
@@ -109,7 +91,7 @@ export default async function DemoPage({ params }: DemoPageProps) {
             Use the arrows to walk through real production screens from{" "}
             <span className="font-mono text-foreground/80">{demo.appFolder}</span>.
             {canDownload
-              ? " Install the APK on an Android device for the full native experience."
+              ? " APK download is password-protected — share the password only with trusted people."
               : " Browser demo is available now; APK download will appear when the build is published."}
           </p>
         </div>

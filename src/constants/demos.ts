@@ -1,5 +1,3 @@
-import type { Project } from "@/types";
-
 export type AppDemo = {
   id: string;
   slug: string;
@@ -12,7 +10,8 @@ export type AppDemo = {
   coverImage: string;
   gallery: string[];
   technologies: string[];
-  apkPath?: string;
+  /** True when an APK exists — actual URL stays server-side (password gated). */
+  hasApkDownload?: boolean;
   relatedProjectSlug?: string;
 };
 
@@ -38,7 +37,7 @@ export const APP_DEMOS: AppDemo[] = [
       "/images/projects/hrms/hrms-payroll.png",
     ],
     technologies: ["Kotlin", "Jetpack Compose", "MVVM", "Retrofit", "Material 3"],
-    apkPath: "https://emerald-android-apks.vercel.app/apks/emerald-hrms.apk",
+    hasApkDownload: true,
     relatedProjectSlug: "enterprise-hrms-platform",
   },
   {
@@ -60,7 +59,7 @@ export const APP_DEMOS: AppDemo[] = [
       "/images/projects/prepaid/prepaid-lot-request.png",
     ],
     technologies: ["Kotlin", "MVVM", "Retrofit", "Coroutines", "Material 3"],
-    apkPath: "https://emerald-android-apks.vercel.app/apks/emerald-prepaid.apk",
+    hasApkDownload: true,
     relatedProjectSlug: "enterprise-prepaid-card-platform",
   },
   {
@@ -82,7 +81,7 @@ export const APP_DEMOS: AppDemo[] = [
       "/images/projects/android/android-emi.png",
     ],
     technologies: ["Kotlin", "Jetpack Compose", "MVVM", "Retrofit", "Material 3"],
-    apkPath: "https://emerald-android-apks.vercel.app/apks/emerald-loans.apk",
+    hasApkDownload: true,
     relatedProjectSlug: "emerald-loans-app",
   },
   {
@@ -104,7 +103,7 @@ export const APP_DEMOS: AppDemo[] = [
       "/images/projects/android/android-login.png",
     ],
     technologies: ["Kotlin", "Jetpack Compose", "MVVM", "Retrofit", "RBAC"],
-    apkPath: "https://emerald-android-apks.vercel.app/apks/nbfc-admin.apk",
+    hasApkDownload: true,
     relatedProjectSlug: "nbfc-admin-app",
   },
 ];
