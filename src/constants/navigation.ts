@@ -3,9 +3,11 @@ import { siteConfig } from "@/config/site";
 
 export const NAV_ITEMS: NavItem[] = [
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
+  { label: "Philosophy", href: "#philosophy" },
   { label: "Experience", href: "#experience" },
-  { label: "Work", href: "#projects" },
+  { label: "Projects", href: "#projects" },
+  { label: "Deep Dive", href: "#deep-dive" },
+  { label: "Skills", href: "#skills" },
   { label: "GitHub", href: "#github" },
   { label: "Contact", href: "#contact" },
 ];
@@ -36,11 +38,12 @@ export const SOCIAL_LINKS: SocialLink[] = [
 export const SECTION_IDS = {
   hero: "hero",
   about: "about",
-  skills: "skills",
+  philosophy: "philosophy",
   experience: "experience",
   projects: "projects",
-  techStack: "tech-stack",
-  achievements: "achievements",
+  deepDive: "deep-dive",
+  skills: "skills",
   github: "github",
+  achievements: "achievements",
   contact: "contact",
 } as const;

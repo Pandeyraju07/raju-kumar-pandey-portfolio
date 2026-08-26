@@ -6,16 +6,17 @@ import { SECTION_IDS } from "@/constants";
 const OBSERVED_SECTIONS = [
   SECTION_IDS.hero,
   SECTION_IDS.about,
-  SECTION_IDS.skills,
+  SECTION_IDS.philosophy,
   SECTION_IDS.experience,
   SECTION_IDS.projects,
-  SECTION_IDS.techStack,
-  SECTION_IDS.achievements,
+  SECTION_IDS.deepDive,
+  SECTION_IDS.skills,
   SECTION_IDS.github,
+  SECTION_IDS.achievements,
   SECTION_IDS.contact,
 ] as const;
 
-export function useActiveSection(defaultSection = SECTION_IDS.hero) {
+export function useActiveSection(defaultSection: string = SECTION_IDS.hero) {
   const [activeSection, setActiveSection] = useState<string>(defaultSection);
 
   useEffect(() => {
@@ -36,7 +37,7 @@ export function useActiveSection(defaultSection = SECTION_IDS.hero) {
         }
       },
       {
-        rootMargin: "-35% 0px -45% 0px",
+        rootMargin: "-25% 0px -40% 0px",
         threshold: [0.1, 0.25, 0.5, 0.75],
       },
     );

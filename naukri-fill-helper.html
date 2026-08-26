@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Naukri fill helper — Raju Kumar Pandey</title>
+  <style>
+    :root { font-family: Segoe UI, system-ui, sans-serif; background: #070711; color: #f0f0ff; }
+    body { max-width: 920px; margin: 32px auto; padding: 0 20px 48px; }
+    h1 { font-size: 1.4rem; }
+    p, li { color: #a0a0c0; line-height: 1.5; }
+    .card { border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 16px 18px; margin: 16px 0; background: #12122a; }
+    textarea { width: 100%; min-height: 140px; background: #0d0d1a; color: #f0f0ff; border: 1px solid #4024b0; border-radius: 10px; padding: 12px; font: 13px/1.45 Consolas, monospace; }
+    button { margin-top: 10px; background: #6241e8; color: #fff; border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 700; cursor: pointer; }
+    button:hover { background: #7c5ef4; }
+    .ok { color: #86efac; font-size: 13px; margin-left: 10px; }
+    a { color: #38bdf8; }
+    ol { padding-left: 1.2rem; }
+  </style>
+</head>
+<body>
+  <h1>Naukri — copy &amp; save helper</h1>
+  <p>Naukri cannot be edited from Cursor (login-only). Use this page: copy each block, paste on Naukri, Save.</p>
+  <ol>
+    <li>Open <a href="https://www.naukri.com/mnjuser/profile" target="_blank" rel="noreferrer">your Naukri profile</a> and log in.</li>
+    <li>Click a <strong>Copy</strong> button below.</li>
+    <li>Paste into that Naukri field and click <strong>Save</strong>.</li>
+  </ol>
+
+  <div class="card">
+    <h2>1. Profile Summary</h2>
+    <textarea id="summary" readonly></textarea>
+    <button type="button" data-copy="summary">Copy Profile Summary</button>
+    <span class="ok" hidden></span>
+  </div>
+
+  <div class="card">
+    <h2>2. Project — Enterprise HRMS Platform</h2>
+    <p>Naukri Title: <strong>Enterprise HRMS Platform (Backend &amp; Android)</strong></p>
+    <textarea id="p1" readonly></textarea>
+    <button type="button" data-copy="p1">Copy HRMS project</button>
+    <span class="ok" hidden></span>
+  </div>
+
+  <div class="card">
+    <h2>3. Project — Enterprise Prepaid Card Management Platform</h2>
+    <p>Naukri Title: <strong>Enterprise Prepaid Card Management Platform</strong></p>
+    <textarea id="p2" readonly></textarea>
+    <button type="button" data-copy="p2">Copy Prepaid project</button>
+    <span class="ok" hidden></span>
+  </div>
+
+  <div class="card">
+    <h2>4. Project — Enterprise Android Applications</h2>
+    <p>Naukri Title: <strong>Enterprise Android Applications</strong></p>
+    <textarea id="p3" readonly></textarea>
+    <button type="button" data-copy="p3">Copy Android project</button>
+    <span class="ok" hidden></span>
+  </div>
+
+  <script>
+    const summary = `Java Backend Developer at Emerald Business Ventures Pvt. Ltd. with hands-on experience building secure, scalable enterprise platforms across HRMS, Prepaid Card, Expense, Fleet Card, and Wallet domains.
+
+I specialize in designing and delivering production-grade Spring Boot services with strong API contracts, JWT + RBAC security, Hibernate/JPA persistence, and event-driven workflows using RabbitMQ. I also collaborate with Android teams to ship Kotlin applications that integrate reliably with backend systems.
+
+Key highlights:
+• Delivered and maintained 100+ REST APIs powering production enterprise modules
+• Implemented secure authentication/authorization using JWT, RBAC, validation, and audit logging
+• Built asynchronous workflows with RabbitMQ for approvals, notifications, and service communication
+• Optimized SQL/JPA query paths for high-volume transaction performance
+• Contributed to Kotlin Android apps (MVVM, Retrofit, Coroutines, Jetpack Compose)
+• Strong fundamentals: OOP, SOLID, Clean Architecture, Design Patterns, DSA (300+ problems)
+
+Tech stack: Java 17, Spring Boot, Spring Security, Spring Data JPA, Hibernate, MySQL, RabbitMQ, Docker, JWT, JUnit 5, Mockito, Kotlin, Android, Git, Bitbucket, CI/CD, ELK Stack
+
+Open to full-time opportunities as Java Backend Developer / Spring Boot Developer / Software Engineer in Noida, Delhi NCR, or Remote.
+
+Portfolio: https://rajukumarpandey.dev
+GitHub: https://github.com/Pandeyraju07
+LinkedIn: https://www.linkedin.com/in/raju-kumar-pandey/`;
+
+    const p1 = `Title: Enterprise HRMS Platform (Backend & Android)
+Role: Java Backend & Android Developer
+Duration: May 2025 – Present
+Status: In Progress
+
+Engineered a centralized Human Resource Management System supporting employee onboarding, attendance, leave, payroll, shift scheduling, asset tracking, banking information, work history, and employee self-service workflows.
+
+• Designed a secure multi-module backend architecture with JWT authentication, role-based authorization, centralized exception handling, and reusable validation components
+• Developed Android modules using Kotlin, MVVM, Retrofit, Coroutines, XML, and Jetpack Compose with seamless integration to backend REST services
+• Improved maintainability by implementing reusable service layers, DTO mapping, and standardized API responses across HR modules
+• Documented APIs using Swagger/OpenAPI to simplify frontend integration, testing, and future feature development
+
+Skills: Java 17, Spring Boot, Kotlin, MySQL, JWT, MVVM, Retrofit, Jetpack Compose, Swagger/OpenAPI
+URL: https://rajukumarpandey.dev/demos/hrms`;
+
+    const p2 = `Title: Enterprise Prepaid Card Management Platform
+Role: Java Backend Developer
+Duration: May 2025 – Present
+Status: In Progress
+
+Built backend solutions supporting prepaid card issuance, wallet operations, merchant onboarding, product configuration, business entities, and complete card lifecycle management.
+
+• Designed event-driven processing using RabbitMQ for transaction notifications, approval workflows, and asynchronous communication between enterprise services
+• Integrated external prepaid card provider APIs while implementing secure authentication, request validation, audit logging, and centralized error handling
+• Optimized business workflows for card activation, replacement, blocking, cancellation, wallet loading, and transaction processing through modular service design
+• Developed scalable REST APIs capable of supporting enterprise transaction processing and future business expansion
+
+Skills: Spring Boot, RabbitMQ, MySQL, REST APIs, JWT, Audit Logging
+URL: https://rajukumarpandey.dev/demos/prepaid`;
+
+    const p3 = `Title: Enterprise Android Applications
+Role: Android Developer
+Duration: May 2025 – Present
+Status: In Progress
+
+Designed and developed Android applications for HRMS, Expense Management, Prepaid Card, and NBFC Loan platforms using modern Android architecture.
+
+• Built reusable UI components following Material Design 3 guidelines, improving consistency and reducing UI development effort across multiple modules
+• Integrated secure REST APIs, implemented offline validation, session management, and real-time synchronization to improve application reliability
+• Followed MVVM architecture with Repository Pattern, ViewModel, LiveData, Coroutines, and Retrofit to create scalable and maintainable mobile applications
+• Optimized application responsiveness through efficient state management, reusable components, and clean architecture principles
+
+Skills: Kotlin, Jetpack Compose, MVVM, Retrofit, Coroutines, LiveData, ViewModel, Material Design 3
+URL: https://rajukumarpandey.dev/demos`;
+
+    document.getElementById("summary").value = summary;
+    document.getElementById("p1").value = p1;
+    document.getElementById("p2").value = p2;
+    document.getElementById("p3").value = p3;
+
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = btn.getAttribute("data-copy");
+        const text = document.getElementById(id).value;
+        await navigator.clipboard.writeText(text);
+        const ok = btn.nextElementSibling;
+        ok.hidden = false;
+        ok.textContent = "Copied";
+        setTimeout(() => { ok.hidden = true; }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>

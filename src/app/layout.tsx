@@ -28,8 +28,10 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#070711",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#090d16" },
+  ],
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -46,15 +48,23 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.creator.name, url: siteConfig.url }],
   creator: siteConfig.creator.name,
   keywords: [
-    "Java Backend Developer",
+    "Java Backend Engineer",
     "Spring Boot Developer",
+    "Distributed Systems",
+    "REST API Architecture",
+    "Spring Security",
+    "RabbitMQ",
+    "MySQL",
+    "Hibernate",
+    "Spring Data JPA",
+    "Microservices",
     "Android Developer",
     "Kotlin",
     "Jetpack Compose",
-    "Microservices",
-    "RabbitMQ",
+    "MVVM",
     "Raju Kumar Pandey",
     "Noida",
+    "Enterprise Software Engineer",
   ],
   alternates: {
     canonical: siteConfig.url,
@@ -101,7 +111,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${sora.variable} ${inter.variable} ${jetbrainsMono.variable} min-h-screen bg-background font-sans text-foreground antialiased`}
       >

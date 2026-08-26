@@ -1,9 +1,9 @@
 export const siteConfig = {
   name: "Raju Kumar Pandey",
-  title: "Raju Kumar Pandey | Java Backend & Android Developer",
+  title: "Raju Kumar Pandey — Java Backend Engineer | Spring Boot & Android",
   description:
-    "Java Backend Developer specializing in Spring Boot, microservices, and Android development with Kotlin and Jetpack Compose. Building scalable enterprise platforms.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rajukumarpandey.dev",
+    "Java Backend Engineer specializing in Spring Boot, secure REST APIs, enterprise systems, RabbitMQ, MySQL, and Android development.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://raju-kumar-pandey-portfolio.vercel.app",
   ogImage: "/og/og-image.svg",
   locale: "en_IN",
   links: {
@@ -24,7 +24,7 @@ export const siteConfig = {
     name: "Raju Kumar Pandey",
     email: "pandeyraju071@gmail.com",
     phone: "+91-7762942646",
-    role: "Java Backend Developer — Spring Boot — Android Developer",
+    role: "Java Backend Engineer — Spring Boot • Distributed Systems • Android",
     location: "Noida, Uttar Pradesh, India",
   },
 } as const;

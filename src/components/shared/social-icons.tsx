@@ -7,7 +7,7 @@ export function GitHubIcon({ className, ...props }: IconProps) {
     <svg
       viewBox="0 0 24 24"
       fill="currentColor"
-      aria-hidden
+      aria-hidden="true"
       className={className}
       {...props}
     >
@@ -21,11 +21,44 @@ export function LinkedInIcon({ className, ...props }: IconProps) {
     <svg
       viewBox="0 0 24 24"
       fill="currentColor"
-      aria-hidden
+      aria-hidden="true"
       className={className}
       {...props}
     >
       <path d="M20.447 20.452H16.89v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.348V9h3.414v1.561h.047c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.268 2.37 4.268 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124ZM7.119 20.452H3.554V9h3.565v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z" />
     </svg>
   );
+}
+
+export function LeetCodeIcon({ className, ...props }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 4.818 3.862 5.897 5.897 0 0 0 2.309-.024 5.863 5.863 0 0 0 2.242-1.045l6.326-5.838a1.374 1.374 0 1 0-1.859-2.015L9.932 17.15c-.445.41-.99.697-1.58.832a3.14 3.14 0 0 1-2.568-.507 3.197 3.197 0 0 1-1.127-1.996 3.197 3.197 0 0 1 .494-2.148l3.64-3.896 5.163-5.526A1.374 1.374 0 0 0 13.483 0zm-2.88 7.218a1.374 1.374 0 0 0-.97 2.348l3.87 3.655a1.374 1.374 0 1 0 1.884-2.001l-3.87-3.655a1.374 1.374 0 0 0-.914-.347zM16.14 12.92a1.374 1.374 0 1 0 0 2.748h4.5a1.374 1.374 0 1 0 0-2.748h-4.5z" />
+    </svg>
+  );
+}
+
+export function SocialLinkIcon({
+  name,
+  className,
+}: {
+  name: "github" | "linkedin" | "leetcode" | "email";
+  className?: string;
+}) {
+  switch (name) {
+    case "github":
+      return <GitHubIcon className={className} />;
+    case "linkedin":
+      return <LinkedInIcon className={className} />;
+    case "leetcode":
+      return <LeetCodeIcon className={className} />;
+    default:
+      return null;
+  }
 }

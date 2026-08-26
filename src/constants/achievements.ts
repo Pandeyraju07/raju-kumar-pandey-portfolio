@@ -1,31 +1,43 @@
-import type { Achievement } from "@/types";
+export type Achievement = {
+  id: string;
+  label: string;
+  value: number;
+  suffix?: string;
+  description: string;
+  tag?: string;
+};
 
 export const ACHIEVEMENTS: Achievement[] = [
-  {
-    id: "dsa",
-    label: "DSA Problems Solved",
-    value: 300,
-    suffix: "+",
-    description: "Across LeetCode and GeeksforGeeks",
-  },
   {
     id: "apis",
     label: "REST APIs Delivered",
     value: 100,
     suffix: "+",
-    description: "Across HRMS, expense, card, and wallet modules",
+    description: "Production endpoints across HRMS, prepaid card, wallet, and expense modules.",
+    tag: "Backend Scale",
   },
   {
-    id: "platforms",
-    label: "Enterprise Platforms",
-    value: 5,
+    id: "experience",
+    label: "Production Experience",
+    value: 1,
+    suffix: "+ Yrs",
+    description: "Building enterprise Java/Spring Boot platforms and Kotlin Android applications.",
+    tag: "Industry Craft",
+  },
+  {
+    id: "dsa",
+    label: "DSA Problems Solved",
+    value: 300,
     suffix: "+",
-    description: "HRMS, Prepaid Card, Expense, Fleet Card, and Android apps",
+    description: "Practiced across LeetCode and GeeksforGeeks with algorithms and data structures focus.",
+    tag: "Computer Science",
   },
   {
     id: "cgpa",
     label: "Academic CGPA",
     value: 7.9,
-    description: "B.Tech CSE — Modern Institute of Technology & Research Centre",
+    suffix: " / 10",
+    description: "B.Tech in Computer Science & Engineering (Modern Institute of Technology & Research Centre).",
+    tag: "Degree Performance",
   },
 ];

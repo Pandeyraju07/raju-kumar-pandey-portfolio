@@ -1,168 +1,198 @@
 "use client";
 
 import Image from "next/image";
-import { GraduationCap, MapPin, Sparkles } from "lucide-react";
 import {
-  ABOUT_STATS,
-  CAREER_HIGHLIGHTS,
-  EDUCATION,
-  PROFILE,
-  SECTION_IDS,
-  SKILLS,
-} from "@/constants";
-import { GlassPanel, Reveal, Section, SectionHeading } from "@/components/shared";
-import { cn } from "@/lib/utils";
+  MapPin,
+  ShieldAlert,
+  Server,
+  Database,
+  Radio,
+  Smartphone,
+  GraduationCap,
+  Layers,
+} from "lucide-react";
+import { EDUCATION, PROFILE, SECTION_IDS } from "@/constants";
+import {
+  Reveal,
+  Section,
+  SectionHeading,
+  CopyButton,
+} from "@/components/shared";
 
-const MARQUEE_A = SKILLS.filter((s) =>
-  ["languages", "backend", "databases"].includes(s.category),
-).map((s) => s.name);
-
-const MARQUEE_B = SKILLS.filter((s) =>
-  ["android", "messaging", "devops", "concepts"].includes(s.category),
-).map((s) => s.name);
-
-function MarqueeRow({
-  items,
-  reverse = false,
-}: {
-  items: string[];
-  reverse?: boolean;
-}) {
-  const loop = [...items, ...items, ...items, ...items];
-  return (
-    <div className="relative overflow-hidden py-2">
-      <div
-        className={cn(
-          "flex w-max gap-3",
-          reverse ? "animate-marquee-rtl" : "animate-marquee-ltr",
-        )}
-      >
-        {loop.map((item, index) => (
-          <span
-            key={`${item}-${index}`}
-            className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm whitespace-nowrap text-muted"
-          >
-            {item}
-            <span className="ml-2 text-primary-soft">✦</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
+const CAPABILITY_PILLARS = [
+  {
+    icon: Server,
+    title: "Backend Architecture",
+    detail: "Java 17, Spring Boot, Spring MVC, REST APIs, Microservices & Clean Architecture.",
+  },
+  {
+    icon: ShieldAlert,
+    title: "Enterprise Security",
+    detail: "Stateless JWT authentication, fine-grained RBAC filters, and RFC 7807 problem details.",
+  },
+  {
+    icon: Radio,
+    title: "Asynchronous Messaging",
+    detail: "RabbitMQ event queues, topic exchanges, DLX retries, and decoupled notification pipelines.",
+  },
+  {
+    icon: Database,
+    title: "Data & Persistence",
+    detail: "MySQL 8.0, Spring Data JPA, Hibernate query tuning, HikariCP, and index optimization.",
+  },
+  {
+    icon: Smartphone,
+    title: "Android Engineering",
+    detail: "Kotlin, Jetpack Compose, MVVM, Retrofit, Coroutines, and Material Design 3.",
+  },
+  {
+    icon: Layers,
+    title: "Production Craft",
+    detail: "JUnit 5, Mockito, Docker containerization, ELK structured logging, and Agile delivery.",
+  },
+];
 
 export function AboutSection() {
   return (
-    <Section id={SECTION_IDS.about} className="border-t border-white/5">
+    <Section id={SECTION_IDS.about} className="border-t border-border">
       <SectionHeading
         id={`${SECTION_IDS.about}-heading`}
-        eyebrow="Who I Am"
-        title="About Me"
-        description="Java Backend Developer skilled in Spring Boot, secure APIs, and Android — based in Noida, India."
-        align="center"
-        className="mx-auto"
+        eyebrow="Engineering Identity"
+        title="Engineering with a backend-first mindset."
+        description="Focused on high-reliability distributed services, robust transaction semantics, and production Android apps."
       />
 
-      <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
         <Reveal>
-          <GlassPanel className="animated-gradient-border relative overflow-hidden p-6 sm:p-8">
-            <div
-              aria-hidden
-              className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(98,65,232,0.22),transparent_45%),radial-gradient(circle_at_80%_80%,rgba(56,189,248,0.12),transparent_40%)]"
-            />
-            <div className="relative flex flex-col items-center text-center">
-              <div className="relative size-40 overflow-hidden rounded-full border-2 border-primary/30 shadow-[0_20px_50px_-20px_rgba(98,65,232,0.7)] sm:size-48">
+          <div className="flex flex-col rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8">
+            <div className="flex flex-col items-center text-center sm:flex-row sm:items-start sm:text-left gap-5">
+              <div className="relative size-24 shrink-0 overflow-hidden rounded-2xl border border-border shadow-sm sm:size-28">
                 <Image
                   src="/images/profile/raju-dp.png"
                   alt={PROFILE.name}
                   fill
                   unoptimized
                   className="object-cover object-top"
-                  sizes="192px"
+                  sizes="112px"
                   priority
                 />
               </div>
-              <p className="mt-5 font-heading text-xl font-semibold text-foreground">
-                {PROFILE.name}
-              </p>
-              <p className="mt-1 text-sm text-primary-soft">{PROFILE.roles[0]}</p>
-
-              <div className="mt-6 grid w-full grid-cols-3 gap-2">
-                {ABOUT_STATS.slice(0, 3).map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="rounded-2xl border border-white/8 bg-white/[0.03] px-2 py-3"
-                  >
-                    <p className="font-heading text-lg font-bold text-primary-soft">
-                      {stat.value}
-                    </p>
-                    <p className="mt-1 text-[10px] tracking-wide text-muted uppercase">
-                      {stat.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-6 w-full space-y-3 text-left">
-                <div className="flex items-center gap-2 text-sm text-muted">
-                  <MapPin className="size-4 text-accent" />
-                  {PROFILE.location}
-                </div>
-                <div className="flex items-center gap-2 text-sm text-muted">
-                  <Sparkles className="size-4 text-primary-soft" />
-                  {PROFILE.availability}
+              <div className="min-w-0">
+                <h3 className="font-heading text-xl font-bold text-foreground">
+                  {PROFILE.name}
+                </h3>
+                <p className="mt-0.5 font-mono text-xs text-primary font-medium">
+                  {PROFILE.primaryRole}
+                </p>
+                <p className="mt-1 text-xs text-muted">
+                  {PROFILE.secondaryRoles}
+                </p>
+                <div className="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs text-muted">
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="size-3.5 text-primary" />
+                    {PROFILE.location}
+                  </span>
                 </div>
               </div>
             </div>
-          </GlassPanel>
+
+            <div className="mt-6 border-t border-border pt-5">
+              <p className="text-sm leading-relaxed text-muted">
+                {PROFILE.summary}
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                {PROFILE.aboutExtended}
+              </p>
+            </div>
+
+            <div className="mt-6 flex items-center justify-between rounded-xl border border-border bg-surface-subtle p-3 text-xs">
+              <span className="font-mono text-muted truncate">pandeyraju071@gmail.com</span>
+              <CopyButton text="pandeyraju071@gmail.com" label="Copy" />
+            </div>
+
+            <div className="mt-6 rounded-xl border border-border bg-surface-subtle p-4">
+              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-foreground uppercase tracking-wider">
+                <GraduationCap className="size-4 text-primary" />
+                <span>Education</span>
+              </div>
+              <p className="mt-2 font-heading text-sm font-semibold text-foreground">
+                {EDUCATION.degree}
+              </p>
+              <p className="mt-0.5 text-xs text-muted">
+                {EDUCATION.institution} � {EDUCATION.location}
+              </p>
+              <div className="mt-2 flex items-center justify-between font-mono text-xs text-muted">
+                <span>{EDUCATION.startDate} � {EDUCATION.endDate}</span>
+                <span className="font-bold text-primary">{EDUCATION.score}</span>
+              </div>
+            </div>
+          </div>
         </Reveal>
 
         <div className="space-y-6">
           <Reveal delay={0.08}>
-            <div className="space-y-4 text-base leading-relaxed text-muted sm:text-lg">
-              <p className="text-foreground/90">{PROFILE.summary}</p>
-              <p>{PROFILE.aboutExtended}</p>
+            <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-7">
+              <h4 className="font-mono text-xs font-bold tracking-wider text-muted uppercase">
+                Core Engineering Capabilities
+              </h4>
+              <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
+                {CAPABILITY_PILLARS.map((pillar) => {
+                  const Icon = pillar.icon;
+                  return (
+                    <div
+                      key={pillar.title}
+                      className="group rounded-xl border border-border bg-surface-subtle p-3.5 transition-colors hover:border-primary/50"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-surface text-primary border border-border">
+                          <Icon className="size-3.5" />
+                        </div>
+                        <h5 className="font-heading text-xs font-semibold text-foreground">
+                          {pillar.title}
+                        </h5>
+                      </div>
+                      <p className="mt-2 text-xs leading-relaxed text-muted">
+                        {pillar.detail}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </Reveal>
 
-          <Reveal delay={0.12}>
-            <GlassPanel className="p-5 sm:p-6">
-              <div className="mb-4 flex items-center gap-2 text-sm font-medium text-foreground">
-                <GraduationCap className="size-4 text-primary-soft" />
-                Education
+          <Reveal delay={0.14}>
+            <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-7">
+              <h4 className="font-mono text-xs font-bold tracking-wider text-muted uppercase">
+                Production Enterprise Domains Shipped
+              </h4>
+              <div className="mt-4 space-y-3">
+                {PROFILE.domains.map((domain) => (
+                  <div
+                    key={domain.title}
+                    className="flex flex-col gap-1 rounded-xl border border-border bg-surface-subtle p-3.5 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="size-1.5 rounded-full bg-primary" />
+                        <h5 className="font-heading text-xs font-semibold text-foreground">
+                          {domain.title}
+                        </h5>
+                      </div>
+                      <p className="mt-1 text-xs text-muted pl-3.5">
+                        {domain.description}
+                      </p>
+                    </div>
+                    <span className="mt-2 sm:mt-0 shrink-0 self-start sm:self-center rounded-md border border-border bg-surface px-2 py-0.5 font-mono text-[10px] text-muted-dim">
+                      {domain.tag}
+                    </span>
+                  </div>
+                ))}
               </div>
-              <p className="font-heading text-lg font-semibold text-foreground">
-                {EDUCATION.degree}
-              </p>
-              <p className="mt-1 text-sm text-muted">
-                {EDUCATION.institution} · {EDUCATION.location}
-              </p>
-              <p className="mt-2 text-sm text-primary-soft">
-                {EDUCATION.startDate} – {EDUCATION.endDate} · {EDUCATION.score}
-              </p>
-            </GlassPanel>
-          </Reveal>
-
-          <Reveal delay={0.16}>
-            <ul className="grid gap-2 sm:grid-cols-2">
-              {CAREER_HIGHLIGHTS.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3 text-sm text-muted"
-                >
-                  <span className="mr-2 text-primary-soft">✦</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
+            </div>
           </Reveal>
         </div>
       </div>
-
-      <Reveal delay={0.1} className="mt-12 space-y-1">
-        <MarqueeRow items={MARQUEE_A} />
-        <MarqueeRow items={MARQUEE_B} reverse />
-      </Reveal>
     </Section>
   );
 }

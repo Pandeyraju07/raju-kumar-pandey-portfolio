@@ -1,13 +1,13 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { APP_DEMOS } from "@/constants/demos";
 import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/button";
 import { Container, PhoneFrame, SectionHeading } from "@/components/shared";
 
 export const metadata: Metadata = {
-  title: "Android Live Demos",
+  title: "Android Live Demos | Raju Kumar Pandey",
   description:
     "Interactive browser demos for Emerald HRMS, Prepaid, Loans, and NBFC Admin Android apps.",
   openGraph: {
@@ -21,13 +21,13 @@ export const metadata: Metadata = {
 export default function DemosIndexPage() {
   return (
     <main className="pb-24">
-      <section className="relative overflow-hidden border-b border-white/5 pt-24 pb-12 sm:pt-28">
-        <div aria-hidden className="bg-hero-glow pointer-events-none absolute inset-0" />
+      <section className="relative overflow-hidden border-b border-border bg-surface-subtle/40 pt-28 pb-12 sm:pt-36">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid opacity-50" />
         <Container className="relative z-10">
           <SectionHeading
-            eyebrow="Live demos"
-            title="Android apps you can explore in the browser"
-            description="Native Android apps cannot run on Vercel — these interactive demos walk through production screens, with APK downloads when available."
+            eyebrow="Interactive Demos"
+            title="Production Android Applications"
+            description="Interactive walkthroughs of mobile apps engineered with Kotlin, Jetpack Compose, MVVM, and Coroutines � integrated with Spring Boot enterprise backends."
             className="mb-0 max-w-3xl"
           />
         </Container>
@@ -38,28 +38,28 @@ export default function DemosIndexPage() {
           {APP_DEMOS.map((demo) => (
             <li
               key={demo.id}
-              className="overflow-hidden rounded-[1.5rem] border border-white/8 bg-surface/50"
+              className="flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition-all hover:border-primary/50 hover:shadow-md"
             >
-              <div className="flex min-h-[220px] items-center justify-center bg-[radial-gradient(circle_at_top,rgba(59,130,246,0.14),transparent_55%),linear-gradient(180deg,#0b1220,#030712)] py-8">
+              <div className="flex min-h-[220px] items-center justify-center bg-surface-subtle py-8">
                 <PhoneFrame
                   src={demo.coverImage}
                   alt={demo.title}
-                  className="w-[38%] max-w-[150px]"
-                  sizes="150px"
+                  className="w-[140px] max-w-[160px]"
+                  sizes="160px"
                 />
               </div>
-              <div className="p-5 sm:p-6">
-                <p className="font-mono text-[10px] tracking-[0.22em] text-accent uppercase">
-                  {demo.appFolder}
+              <div className="p-6">
+                <p className="font-mono text-[10px] tracking-wider text-primary uppercase">
+                  {demo.packageId}
                 </p>
-                <h2 className="mt-2 font-heading text-xl font-semibold text-foreground">
+                <h2 className="mt-1.5 font-heading text-xl font-bold text-foreground">
                   {demo.title}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{demo.summary}</p>
-                <Button asChild className="mt-5 w-full sm:w-auto">
+                <p className="mt-2 text-xs leading-relaxed text-muted sm:text-sm">{demo.summary}</p>
+                <Button asChild className="mt-5 w-full sm:w-auto gap-1.5">
                   <Link href={`/demos/${demo.slug}`}>
-                    Open live demo
-                    <ArrowUpRight className="size-4" />
+                    <span>Launch Interactive Demo</span>
+                    <ArrowRight className="size-3.5" />
                   </Link>
                 </Button>
               </div>
