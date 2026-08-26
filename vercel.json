@@ -1,13 +1,11 @@
 {
-  "framework": "nextjs",
-  "regions": ["iad1"],
-  "headers": [
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
     {
       "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-      ]
+      "destination": "/index.html"
     }
   ]
 }

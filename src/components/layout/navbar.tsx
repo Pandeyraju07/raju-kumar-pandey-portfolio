@@ -1,252 +1,221 @@
-"use client";
+import React, { useState, useEffect } from 'react';
+import { Sun, Moon, ArrowUpRight, X, Menu, FileText } from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from '../ui/Icons';
+import { PROFILE } from '../../data/profile';
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { FileDown, Menu, Moon, Sun, X, ArrowUpRight } from "lucide-react";
-import { NAV_ITEMS } from "@/constants";
-import { siteConfig } from "@/config/site";
-import { Button } from "@/components/ui/button";
-import { GitHubIcon, LinkedInIcon, RkpMonogram } from "@/components/shared";
-import { useTheme } from "@/components/providers";
-import { useActiveSection } from "@/hooks/use-active-section";
-import { useLockBody } from "@/hooks/use-lock-body";
-import { cn } from "@/lib/utils";
+interface NavbarProps {
+  isDark: boolean;
+  onToggleTheme: () => void;
+  onOpenResume: () => void;
+}
 
-export function Navbar() {
+export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme, onOpenResume }) => {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const activeSection = useActiveSection();
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useLockBody(open);
-
-  useEffect(() => {
-    setMounted(true);
-    function onScroll() {
-      setScrolled(window.scrollY > 20);
-    }
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const navLinks = [
+    { id: 'work', label: 'Work' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'engineering', label: 'Engineering' },
+    { id: 'stack', label: 'Stack' },
+    { id: 'about', label: 'About' },
+  ];
 
   useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
-    }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 40);
 
-  const toggleTheme = () => {
-    setTheme(resolvedTheme === "dark" ? "light" : "dark");
-  };
+      const sections = ['home', 'about', 'experience', 'work', 'engineering', 'stack', 'contact'];
+      const scrollPosition = window.scrollY + 200;
+
+      for (const section of sections) {
+        const el = document.getElementById(section);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            setActiveSection(section);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 pt-[max(0.75rem,env(safe-area-inset-top))]">
-        <div
-          className={cn(
-            "pointer-events-auto mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 rounded-2xl border px-3 transition-all duration-300 sm:h-16 sm:px-4",
+      {/* Floating Translucent Pill Navbar */}
+      <header className="fixed top-5 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
+        <nav
+          className={`pointer-events-auto flex items-center justify-between gap-2 sm:gap-6 px-4 py-2 rounded-full border transition-all duration-300 ${
             scrolled
-              ? "border-border bg-surface/90 shadow-md backdrop-blur-xl"
-              : "border-transparent bg-surface/60 backdrop-blur-sm"
-          )}
+              ? 'bg-[var(--bg-surface)]/85 border-[var(--border-subtle)] shadow-lg backdrop-blur-md scale-[0.98]'
+              : 'bg-[var(--bg-surface)]/70 border-[var(--border-subtle)]/80 backdrop-blur-sm shadow-sm'
+          }`}
+          style={{ maxWidth: '1080px', width: '100%' }}
         >
-          {/* Logo / Monogram */}
-          <Link
-            href="/#hero"
-            className="flex items-center gap-2.5 px-1 font-heading text-sm font-bold tracking-tight transition-opacity hover:opacity-85 sm:text-base"
-            onClick={() => setOpen(false)}
+          {/* Brand Monogram */}
+          <a
+            href="#home"
+            className="font-mono text-sm font-bold tracking-tight text-[var(--text-primary)] hover:text-[var(--brand-accent)] transition-colors px-2 py-1 flex items-center gap-1.5"
+            data-cursor="open"
           >
-            <RkpMonogram size="sm" />
-            <div className="hidden flex-col xs:flex">
-              <span className="text-foreground leading-tight">Raju Kumar Pandey</span>
-              <span className="font-mono text-[10px] text-muted leading-none">Java Backend Engineer</span>
-            </div>
-          </Link>
+            <span className="w-2 h-2 rounded-full bg-[var(--brand-accent)]" />
+            <span>RKP</span>
+          </a>
 
-          {/* Desktop Nav Links */}
-          <nav
-            className="hidden items-center gap-1 rounded-xl border border-border/60 bg-surface-subtle/70 px-2 py-1 backdrop-blur-md lg:flex"
-            aria-label="Primary"
-          >
-            {NAV_ITEMS.map((item) => {
-              const sectionId = item.href.replace("/#", "").replace("#", "");
-              const isActive = activeSection === sectionId;
-
+          {/* Desktop Navigation Links */}
+          <div className="hidden md:flex items-center gap-1">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.id;
               return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={cn(
-                    "relative rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 ${
                     isActive
-                      ? "text-primary font-semibold"
-                      : "text-muted hover:text-foreground"
-                  )}
+                      ? 'text-[var(--brand-accent)] font-semibold'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
                 >
-                  {item.label}
+                  {link.label}
                   {isActive && (
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      className="absolute inset-0 -z-10 rounded-lg bg-primary/10 border border-primary/20"
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    />
+                    <span className="absolute inset-0 rounded-full bg-[var(--brand-accent-subtle)] -z-10 animate-fade-in" />
                   )}
-                </Link>
+                </a>
               );
             })}
-          </nav>
+          </div>
 
-          {/* Right Action Items */}
-          <div className="flex items-center gap-2">
-            {/* Theme Toggle Button */}
-            {mounted && (
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="flex size-9 items-center justify-center rounded-xl border border-border bg-surface text-muted transition-colors hover:border-primary/50 hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                aria-label={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
-                title={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
-              >
-                {resolvedTheme === "dark" ? (
-                  <Sun className="size-4 text-amber-400" />
-                ) : (
-                  <Moon className="size-4 text-slate-700" />
-                )}
-              </button>
-            )}
-
-            {/* Social Links on Desktop */}
-            <div className="hidden items-center gap-1 sm:flex">
-              <Link
-                href={siteConfig.links.github}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub Profile"
-                className="flex size-9 items-center justify-center rounded-xl border border-border bg-surface text-muted transition-colors hover:border-primary/50 hover:text-foreground"
-              >
-                <GitHubIcon className="size-4" />
-              </Link>
-              <Link
-                href={siteConfig.links.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn Profile"
-                className="flex size-9 items-center justify-center rounded-xl border border-border bg-surface text-muted transition-colors hover:border-primary/50 hover:text-foreground"
-              >
-                <LinkedInIcon className="size-4" />
-              </Link>
-            </div>
-
-            {/* Resume CTA */}
-            <Button asChild size="sm" variant="default" className="hidden sm:inline-flex gap-1.5">
-              <Link href={siteConfig.links.resume} target="_blank" rel="noreferrer">
-                <span>Resume</span>
-                <FileDown className="size-3.5" />
-              </Link>
-            </Button>
-
-            {/* Mobile Menu Toggle */}
-            <button
-              type="button"
-              className="flex size-9 items-center justify-center rounded-xl border border-border bg-surface text-foreground lg:hidden"
-              aria-label={open ? "Close menu" : "Open menu"}
-              aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}
+          {/* Right Action Channels & Theme Toggle */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <a
+              href={PROFILE.socials.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub Profile"
+              className="p-1.5 rounded-full text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors"
+              data-cursor="open"
             >
-              {open ? <X className="size-4" /> : <Menu className="size-4" />}
+              <GithubIcon className="w-4 h-4" />
+            </a>
+
+            <a
+              href={PROFILE.socials.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn Profile"
+              className="p-1.5 rounded-full text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors"
+              data-cursor="open"
+            >
+              <LinkedinIcon className="w-4 h-4" />
+            </a>
+
+            <button
+              onClick={onOpenResume}
+              className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-xs font-mono text-[var(--text-primary)] hover:border-[var(--brand-accent)] transition-colors"
+              data-cursor="open"
+            >
+              <FileText className="w-3 h-3 text-[var(--brand-accent)]" />
+              <span>Resume</span>
+              <ArrowUpRight className="w-3 h-3 text-[var(--text-muted)]" />
+            </button>
+
+            <button
+              onClick={onToggleTheme}
+              className="p-1.5 rounded-full text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors"
+              aria-label="Toggle dark/light theme"
+            >
+              {isDark ? (
+                <Sun className="w-4 h-4 text-amber-400" />
+              ) : (
+                <Moon className="w-4 h-4 text-slate-700" />
+              )}
+            </button>
+
+            {/* Mobile Menu Trigger */}
+            <button
+              onClick={() => setMobileMenuOpen(true)}
+              className="md:hidden p-1.5 rounded-full text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)]"
+              aria-label="Open mobile menu"
+            >
+              <Menu className="w-5 h-5" />
             </button>
           </div>
-        </div>
+        </nav>
       </header>
 
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-background/80 backdrop-blur-xl lg:hidden"
-          >
-            <motion.nav
-              initial={{ y: -16, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -12, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="mx-auto mt-20 flex w-[min(92vw,26rem)] flex-col gap-2 rounded-2xl border border-border bg-surface p-4 shadow-xl"
-              aria-label="Mobile Navigation"
+      {/* Fullscreen Mobile Overlay Menu */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-[100] bg-[var(--bg-main)]/95 backdrop-blur-xl flex flex-col justify-between p-6 sm:p-10 animate-fade-in">
+          <div className="flex items-center justify-between">
+            <a
+              href="#home"
+              onClick={() => setMobileMenuOpen(false)}
+              className="font-mono text-lg font-bold tracking-tight text-[var(--text-primary)]"
             >
-              <div className="mb-2 flex items-center justify-between border-b border-border pb-3">
-                <div className="flex items-center gap-2">
-                  <RkpMonogram size="sm" />
-                  <span className="font-heading text-sm font-semibold text-foreground">
-                    Navigation
+              Raju Kumar Pandey
+            </a>
+            <button
+              onClick={() => setMobileMenuOpen(false)}
+              className="p-2 rounded-full border border-[var(--border-subtle)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)]"
+              aria-label="Close menu"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Large Navigation Links */}
+          <div className="space-y-6 my-auto">
+            {[
+              { id: 'work', label: '01 Selected Work', desc: 'Enterprise case studies and system platforms' },
+              { id: 'experience', label: '02 Experience', desc: 'Emerald Business Ventures role & deliverables' },
+              { id: 'engineering', label: '03 How I Build', desc: 'API contracts, security, transactions, queues' },
+              { id: 'stack', label: '04 Technical Stack', desc: 'Java, Spring Boot, MySQL, RabbitMQ, Android' },
+              { id: 'about', label: '05 Engineering Profile', desc: 'Philosophy, education, and credibility metrics' },
+              { id: 'contact', label: '06 Contact & Hire', desc: 'Direct channels, resume, and inquiry form' },
+            ].map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block group"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-heading text-2xl sm:text-3xl font-bold text-[var(--text-primary)] group-hover:text-[var(--brand-accent)] transition-colors">
+                    {item.label}
                   </span>
+                  <ArrowUpRight className="w-5 h-5 text-[var(--text-muted)] group-hover:text-[var(--brand-accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </div>
-                {mounted && (
-                  <button
-                    type="button"
-                    onClick={toggleTheme}
-                    className="flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1 text-xs text-muted"
-                  >
-                    {resolvedTheme === "dark" ? (
-                      <>
-                        <Sun className="size-3.5 text-amber-400" />
-                        <span>Light mode</span>
-                      </>
-                    ) : (
-                      <>
-                        <Moon className="size-3.5 text-slate-700" />
-                        <span>Dark mode</span>
-                      </>
-                    )}
-                  </button>
-                )}
-              </div>
+                <p className="text-xs text-[var(--text-muted)] mt-1">{item.desc}</p>
+              </a>
+            ))}
+          </div>
 
-              {NAV_ITEMS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium text-foreground transition hover:bg-surface-subtle"
-                >
-                  <span>{item.label}</span>
-                  <ArrowUpRight className="size-3.5 text-muted-dim" />
-                </Link>
-              ))}
-
-              <div className="mt-3 flex flex-col gap-2 border-t border-border pt-3">
-                <Button asChild className="w-full">
-                  <Link href={siteConfig.links.resume} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
-                    <FileDown className="size-4" />
-                    Download Resume
-                  </Link>
-                </Button>
-                <div className="flex gap-2">
-                  <Button asChild variant="outline" className="flex-1">
-                    <Link href={siteConfig.links.github} target="_blank" rel="noreferrer">
-                      <GitHubIcon className="size-4" />
-                      GitHub
-                    </Link>
-                  </Button>
-                  <Button asChild variant="outline" className="flex-1">
-                    <Link href={siteConfig.links.linkedin} target="_blank" rel="noreferrer">
-                      <LinkedInIcon className="size-4" />
-                      LinkedIn
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-            </motion.nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          {/* Bottom Direct Channels */}
+          <div className="pt-6 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-mono">
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenResume();
+              }}
+              className="inline-flex items-center gap-1.5 text-[var(--brand-accent)] font-semibold"
+            >
+              <FileText className="w-4 h-4" />
+              <span>View Official Resume</span>
+            </button>
+            <div className="flex items-center gap-4 text-[var(--text-muted)]">
+              <a href={PROFILE.socials.github} target="_blank" rel="noreferrer">GitHub</a>
+              <a href={PROFILE.socials.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+              <a href={`mailto:${PROFILE.email}`}>Email</a>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
-}
+};
