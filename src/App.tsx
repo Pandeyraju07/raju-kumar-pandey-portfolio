@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Navbar } from './components/layout/Navbar';
+import { Navbar } from './components/layout/navbar';
 import { CustomCursor } from './components/layout/CustomCursor';
 import { Footer } from './components/layout/Footer';
 import { HeroSection } from './components/hero/HeroSection';

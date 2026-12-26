@@ -1,7 +1,8 @@
 import React from 'react';
-import { X, Printer } from 'lucide-react';
+import { X, Download } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
 import { EXPERIENCE_DATA } from '../../data/experience';
+import { PROJECTS } from '../../data/projects';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -25,13 +26,13 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
           <div className="flex items-center gap-2">
             <a
-              href="/resume.html"
+              href={PROFILE.socials.resumeUrl}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--brand-accent)] text-white text-xs font-medium hover:opacity-90 transition-opacity"
             >
-              <Printer className="w-3.5 h-3.5" />
-              <span>Print / Save PDF</span>
+              <Download className="w-3.5 h-3.5" />
+              <span>Open PDF</span>
             </a>
 
             <button
@@ -52,7 +53,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               {PROFILE.name}
             </h1>
             <p className="font-mono text-xs font-semibold text-[var(--brand-accent)]">
-              Java Backend Developer — Spring Boot Developer — Android Developer
+              Java Backend & Android Developer
             </p>
             <div className="flex flex-wrap justify-center items-center gap-3 text-xs text-[var(--text-muted)] font-mono pt-1">
               <span>{PROFILE.phone}</span>
@@ -107,41 +108,19 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             </h2>
 
             <div className="space-y-4">
-              <div className="space-y-1.5">
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between">
-                  <span className="font-bold text-[var(--text-primary)]">Enterprise HRMS Platform (Backend & Android)</span>
-                  <span className="font-mono text-[11px] text-[var(--text-muted)]">Java 17 — Spring Boot — Kotlin — MySQL</span>
+              {PROJECTS.slice(0, 2).map((project) => (
+                <div key={project.id} className="space-y-1.5">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                    <span className="font-bold text-[var(--text-primary)]">{project.title}</span>
+                    <span className="font-mono text-[11px] text-[var(--text-muted)]">{project.duration}</span>
+                  </div>
+                  <ul className="pl-4 list-disc text-[var(--text-secondary)] space-y-1 leading-relaxed">
+                    <li>{project.tagline}</li>
+                    <li>{project.engineeringChallenges}</li>
+                    <li>{project.outcomes}</li>
+                  </ul>
                 </div>
-                <ul className="pl-4 list-disc text-[var(--text-secondary)] space-y-1 leading-relaxed">
-                  <li>Engineered a centralized Human Resource Management System supporting employee onboarding, attendance, leave, payroll, shift scheduling, asset tracking, banking information, work history, and employee self-service workflows.</li>
-                  <li>Designed a secure multi-module backend architecture with JWT authentication, role-based authorization, centralized exception handling, and reusable validation components.</li>
-                  <li>Developed Android modules using Kotlin, MVVM, Retrofit, Coroutines, XML, and Jetpack Compose with seamless integration to backend REST services.</li>
-                </ul>
-              </div>
-
-              <div className="space-y-1.5">
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between">
-                  <span className="font-bold text-[var(--text-primary)]">Enterprise Prepaid Card Management Platform</span>
-                  <span className="font-mono text-[11px] text-[var(--text-muted)]">Spring Boot — RabbitMQ — MySQL</span>
-                </div>
-                <ul className="pl-4 list-disc text-[var(--text-secondary)] space-y-1 leading-relaxed">
-                  <li>Built backend solutions supporting prepaid card issuance, wallet operations, merchant onboarding, product configuration, business entities, and complete card lifecycle management.</li>
-                  <li>Designed event-driven processing using RabbitMQ for transaction notifications, approval workflows, and asynchronous communication between enterprise services.</li>
-                  <li>Integrated external prepaid card provider APIs while implementing secure authentication, request validation, audit logging, and centralized error handling.</li>
-                </ul>
-              </div>
-
-              <div className="space-y-1.5">
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between">
-                  <span className="font-bold text-[var(--text-primary)]">Enterprise Android Applications</span>
-                  <span className="font-mono text-[11px] text-[var(--text-muted)]">Kotlin — Jetpack Compose — MVVM</span>
-                </div>
-                <ul className="pl-4 list-disc text-[var(--text-secondary)] space-y-1 leading-relaxed">
-                  <li>Designed and developed Android applications for HRMS, Expense Management, Prepaid Card, and NBFC Loan platforms using modern Android architecture.</li>
-                  <li>Built reusable UI components following Material Design 3 guidelines, improving consistency and reducing UI development effort across multiple modules.</li>
-                  <li>Integrated secure REST APIs, implemented offline validation, session management, and real-time synchronization using MVVM and Coroutines.</li>
-                </ul>
-              </div>
+              ))}
             </div>
           </div>
 
@@ -178,8 +157,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 Achievements
               </h2>
               <ul className="pl-4 list-disc text-xs text-[var(--text-secondary)] space-y-1">
-                <li>Solved <strong>300+ Data Structures & Algorithms</strong> problems across LeetCode & GeeksforGeeks.</li>
-                <li>Built multiple enterprise platforms (HRMS, Prepaid Cards, Expense, Fleet Cards, Android apps).</li>
+                <li>Solve Data Structures and Algorithms problems on LeetCode and GeeksforGeeks.</li>
               </ul>
             </div>
           </div>

@@ -17,20 +17,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
           {/* Status Eyebrow */}
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--brand-accent-subtle)] border border-[var(--brand-accent)]/20 text-xs font-mono text-[var(--brand-accent)] font-medium">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand-accent)] animate-node-pulse" />
-            <span>AVAILABLE FOR BACKEND ENGINEERING OPPORTUNITIES</span>
+            <span>Open to Java backend and Android roles</span>
           </div>
 
           {/* Large Headline */}
           <h1 className="font-heading text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.08]">
-            Java Backend Engineer{' '}
+            Java Backend &amp; Android Developer{' '}
             <span className="text-[var(--text-muted)] font-normal block sm:inline">
-              building secure enterprise systems.
+              building fintech and HRMS products.
             </span>
           </h1>
 
           {/* Supporting Paragraph */}
           <p className="text-base sm:text-xl text-[var(--text-secondary)] leading-relaxed max-w-3xl font-normal">
-            Java Backend Engineer with 1+ years of production experience building enterprise applications using Java 17, Spring Boot, Spring Security, REST APIs, JPA/Hibernate, MySQL, RabbitMQ, and Kotlin-based Android applications.
+            I build Spring Boot microservices and the Kotlin apps that use them, with 1.6+ years of production experience at Emerald Business Ventures.
           </p>
 
           {/* Action CTAs */}

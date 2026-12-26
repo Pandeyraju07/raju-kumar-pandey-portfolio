@@ -1,5 +1,5 @@
 import React from 'react';
-import { Activity, Star, GitFork, ArrowUpRight, Code2 } from 'lucide-react';
+import { Activity, ArrowUpRight, Code2 } from 'lucide-react';
 import { GithubIcon } from '../ui/Icons';
 import { PROFILE } from '../../data/profile';
 import { REPOS } from '../../data/repos';
@@ -16,11 +16,6 @@ export const GitHubActivitySection: React.FC = () => {
       <div className="space-y-6 sm:space-y-8">
         {/* Metric Cards Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="rounded-xl border bg-card p-4 sm:p-6 text-center space-y-1">
-            <p className="text-2xl sm:text-3xl font-bold text-primary font-mono">300+</p>
-            <p className="text-xs sm:text-sm font-semibold">DSA Problems</p>
-            <p className="text-[11px] text-muted-foreground">LeetCode & GFG</p>
-          </div>
 
           <div className="rounded-xl border bg-card p-4 sm:p-6 text-center space-y-1">
             <p className="text-2xl sm:text-3xl font-bold text-primary font-mono">100+</p>
@@ -98,16 +93,6 @@ export const GitHubActivitySection: React.FC = () => {
                 <div className="flex items-center gap-1.5 font-medium text-foreground">
                   <span className="w-2 h-2 rounded-full bg-primary" />
                   <span>{repo.language}</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="flex items-center gap-1">
-                    <Star className="w-3.5 h-3.5 text-amber-500" />
-                    {repo.stars}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <GitFork className="w-3.5 h-3.5" />
-                    {repo.forks}
-                  </span>
                 </div>
               </div>
             </a>

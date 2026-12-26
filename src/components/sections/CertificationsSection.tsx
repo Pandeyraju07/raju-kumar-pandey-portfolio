@@ -23,8 +23,8 @@ export const CertificationsSection: React.FC = () => {
     {
       title: 'Algorithmic Problem Solving & Data Structures',
       issuer: 'LeetCode & GeeksforGeeks',
-      period: 'Continuous (300+ Problems)',
-      grade: 'Top Percentile',
+      period: 'Ongoing',
+      grade: 'Practice',
       description: 'Deep mastery in dynamic programming, graph traversal, trees, sliding window, binary search, and high-efficiency algorithmic complexities.',
       isDegree: false
     }

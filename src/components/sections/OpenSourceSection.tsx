@@ -2,7 +2,7 @@ import React from 'react';
 import { REPOS } from '../../data/repos';
 import { PROFILE } from '../../data/profile';
 import type { RepoHighlight } from '../../types/portfolio';
-import { ArrowUpRight, Star, GitFork, Code2 } from 'lucide-react';
+import { ArrowUpRight, Code2 } from 'lucide-react';
 import { GithubIcon } from '../ui/Icons';
 
 export const OpenSourceSection: React.FC = () => {
@@ -23,7 +23,7 @@ export const OpenSourceSection: React.FC = () => {
             PUBLIC REPOSITORIES
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-secondary)] max-w-2xl">
-            Selected algorithmic solutions, backend repositories, and design patterns published on GitHub.
+            Backend APIs, Android apps and practice projects published on GitHub.
           </p>
         </div>
 
@@ -84,14 +84,6 @@ export const OpenSourceSection: React.FC = () => {
                 <div className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-[var(--brand-accent)]" />
                   <span className="font-medium text-[var(--text-primary)]">{repo.language}</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <Star className="w-3.5 h-3.5 text-amber-500" />
-                  <span>{repo.stars}</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <GitFork className="w-3.5 h-3.5" />
-                  <span>{repo.forks}</span>
                 </div>
               </div>
             </div>

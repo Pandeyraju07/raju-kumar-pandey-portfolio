@@ -49,7 +49,7 @@ export const HeroSection: React.FC = () => {
             {/* Bio Paragraph */}
             <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto md:mx-0 leading-relaxed px-2 sm:px-0">
               Backend-focused Software Engineer with{' '}
-              <span className="text-primary font-semibold">1+ years of experience</span>{' '}
+              <span className="text-primary font-semibold">1.6+ years of experience</span>{' '}
               delivering scalable enterprise applications using Java 17, Spring Boot, MySQL, RabbitMQ, and Android. Specialized in{' '}
               <span className="text-primary font-semibold">
                 workflow automation, secure REST APIs, and third-party integrations
@@ -152,9 +152,9 @@ export const HeroSection: React.FC = () => {
                   100+ REST APIs
                 </div>
 
-                {/* Floating Badge 2: 1+ Years Exp */}
+                {/* Floating Badge 2: 1.6+ Years Exp */}
                 <div className="absolute -bottom-1 -left-1 sm:-bottom-2 sm:-left-2 bg-gradient-to-r from-blue-500 to-primary text-primary-foreground px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-xs sm:text-sm font-medium shadow-lg animate-bounce-slow">
-                  1+ Years Exp
+                  1.6+ Years Exp
                 </div>
 
                 {/* Floating Badge 3: Online Pulse Dot */}

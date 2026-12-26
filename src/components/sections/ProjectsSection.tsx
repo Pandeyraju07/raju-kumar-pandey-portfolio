@@ -28,7 +28,7 @@ export const ProjectsSection: React.FC = () => {
         </p>
       </div>
 
-      {/* 4 Large Editorial Project Showcases */}
+      {/* Editorial Project Showcases */}
       <div className="space-y-16 md:space-y-24">
         {PROJECTS.map((project, idx) => {
           const isEven = idx % 2 === 0;
@@ -128,7 +128,7 @@ export const ProjectsSection: React.FC = () => {
                     onClick={() => setSelectedCaseStudy(project)}
                     className="cursor-pointer group-hover:scale-[1.015] transition-transform duration-300"
                   >
-                    <DeviceFrame type={project.previewType} projectId={project.id} title={project.title} />
+                    <DeviceFrame type={project.previewType} projectId={project.id} title={project.title} highlights={project.highlights} />
                   </div>
                 </div>
               </div>

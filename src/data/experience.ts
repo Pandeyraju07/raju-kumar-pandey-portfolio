@@ -9,19 +9,17 @@ export const EXPERIENCE_DATA: ExperienceRole = {
   summary:
     'Developing scalable backend services, designing business modules, integrating third-party enterprise APIs, and optimizing database performance across Human Resource Management Systems (HRMS), Prepaid Card Management, Expense Management, Fleet Card Management, Wallet Management, and Android applications.',
   bullets: [
-    'Developed and maintained 100+ REST APIs supporting HRMS, Expense Management, Prepaid Card Management, Fleet Card Management, Wallet Management, and Business Entity modules used in enterprise applications.',
-    'Designed secure authentication and authorization mechanisms using JWT, Role-Based Access Control (RBAC), request validation, audit logging, and centralized exception handling to improve application security.',
-    'Built scalable backend services for employee management, payroll, attendance, leave management, card lifecycle operations, merchant onboarding, and business configuration workflows.',
-    'Optimized database performance by improving SQL queries, refining JPA repository implementations, and reducing unnecessary database operations for high-volume transactions.',
-    'Developed asynchronous processing workflows using RabbitMQ to handle approval pipelines, notifications, transaction events, and communication between backend services.',
-    'Integrated multiple third-party enterprise APIs and created reusable service components that simplified future feature development and reduced duplicate implementation.',
-    'Collaborated with Android developers to design backend APIs consumed by Kotlin-based mobile applications, ensuring secure authentication and consistent data synchronization.',
-    'Wrote unit tests using JUnit 5 and Mockito, validated APIs through Postman, participated in code reviews, and resolved production issues to improve software quality and application stability.',
-    'Worked in Agile Scrum teams using Git, Bitbucket, Docker, CI/CD pipelines, and ELK Stack while contributing to sprint planning, feature delivery, production deployments, and application support.',
-    'Partnered with Product Managers, QA Engineers, Frontend Developers, Android Developers, and UI/UX Designers to deliver scalable enterprise software within project timelines.'
+    'Developed and maintained 100+ REST APIs in Java and Spring Boot for HRMS, expense, card and wallet modules.',
+    'Secured APIs with JWT authentication, role-based access control (RBAC), request validation and audit logging.',
+    'Moved approvals, notifications and transaction events to asynchronous RabbitMQ workflows, and tuned MySQL and JPA queries to cut unnecessary database calls.',
+    'Integrated 400+ REST endpoints as the only Android developer of the AePS, DMT and UPI to Cash app.',
+    'Implemented a 5-step partner onboarding flow with PAN, Aadhaar, bank account and video KYC checks.',
+    'Built two NBFC lending apps covering eligibility, loan applications, verification, disbursement and overdue reports.',
+    'Co-developed the HRMS app for attendance, leave and payroll, and built its leave report APIs in Spring Boot.',
+    'Tested with JUnit 5, Mockito and Postman, reviewed code and resolved production issues in an Agile Scrum team.'
   ],
   stack: [
-    'Java 17',
+    'Java',
     'Spring Boot',
     'Spring MVC',
     'Spring Security',

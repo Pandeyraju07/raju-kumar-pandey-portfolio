@@ -2,12 +2,29 @@ import React from 'react';
 import { ShieldCheck, Activity, Users, CreditCard, Layers, Database, Radio, Server, CheckCircle2 } from 'lucide-react';
 
 interface DeviceFrameProps {
-  type: 'browser' | 'mobile' | 'system';
+  type: 'browser' | 'mobile' | 'system' | 'highlights';
+  highlights?: string[];
   projectId?: string;
   title: string;
 }
 
-export const DeviceFrame: React.FC<DeviceFrameProps> = ({ type, title }) => {
+export const DeviceFrame: React.FC<DeviceFrameProps> = ({ type, title, highlights = [] }) => {
+  if (type === 'highlights') {
+    return (
+      <div className="w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-6 sm:p-8">
+        <p className="text-sm font-semibold text-[var(--text-primary)] pb-4 border-b border-[var(--border-subtle)]">What I built</p>
+        <ul className="divide-y divide-[var(--border-subtle)]">
+          {highlights.map((item) => (
+            <li key={item} className="flex items-start gap-3 py-4 text-sm sm:text-base text-[var(--text-secondary)]">
+              <CheckCircle2 className="w-4 h-4 mt-1 shrink-0 text-[var(--brand-accent)]" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
   if (type === 'mobile') {
     return (
       <div className="relative mx-auto w-full max-w-[280px] sm:max-w-[300px] aspect-[9/18.5] rounded-[40px] p-3 bg-zinc-900 border-4 border-zinc-700/80 shadow-2xl shadow-black/40 overflow-hidden select-none">
@@ -167,7 +184,7 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ type, title }) => {
         </div>
         <div className="flex items-center gap-2 px-4 py-1 rounded-full bg-zinc-950 border border-zinc-800 text-[11px] font-mono text-zinc-400 max-w-xs truncate">
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-          <span className="truncate">https://hrms.emerald.internal/api/v1/orchestrator</span>
+          <span className="truncate">Illustration with sample data</span>
         </div>
         <div className="w-10" />
       </div>

@@ -147,10 +147,6 @@ export const SkillsSection: React.FC = () => {
                 <div className="text-2xl sm:text-3xl font-bold text-primary font-mono">100+</div>
                 <div className="text-xs sm:text-sm text-muted-foreground mt-0.5">REST Endpoints</div>
               </div>
-              <div className="text-center">
-                <div className="text-2xl sm:text-3xl font-bold text-primary font-mono">300+</div>
-                <div className="text-xs sm:text-sm text-muted-foreground mt-0.5">DSA Problems</div>
-              </div>
             </div>
           </div>
         </div>

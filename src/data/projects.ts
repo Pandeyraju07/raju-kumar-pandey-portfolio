@@ -2,8 +2,126 @@ import type { ProjectCaseStudy } from '../types/portfolio';
 
 export const PROJECTS: ProjectCaseStudy[] = [
   {
+    "id": "aeps-dmt-upi",
+    "number": "01",
+    "title": "AePS, DMT and UPI to Cash Platform",
+    "subtitle": "Assisted banking and payments for retail partners",
+    "role": "Sole Android Developer, Backend Contributor",
+    "duration": "Sep 2026 – Present",
+    "category": "Fintech & Payments",
+    "tagline": "A payments platform for cash withdrawal, deposits, money transfer and UPI to cash. I built the Android app from scratch and contributed to the Spring Boot backend.",
+    "stack": [
+      "Java",
+      "Spring Boot",
+      "MySQL",
+      "OpenAPI",
+      "Kotlin",
+      "Jetpack Compose",
+      "Hilt",
+      "Retrofit",
+      "Coroutines"
+    ],
+    "metrics": [
+      {
+        "label": "REST endpoints integrated",
+        "value": "400+"
+      },
+      {
+        "label": "Automated tests",
+        "value": "200+"
+      },
+      {
+        "label": "Gradle modules",
+        "value": "19"
+      },
+      {
+        "label": "Onboarding flow",
+        "value": "5 steps"
+      }
+    ],
+    "previewType": "highlights",
+    "highlights": [
+      "AePS withdrawal, deposit, balance and mini statement",
+      "UPI to Cash with QR and live payment status",
+      "DMT over IMPS and NEFT with OTP confirmation",
+      "Fingerprint and two-factor login"
+    ],
+    "problem": "Retail partners need one app for AePS, money transfer and UPI cash withdrawal, and payments can be pending, duplicated or timed out.",
+    "approach": "Built the Android app in Kotlin with MVVM and Hilt, and wrote the OpenAPI specification for the UPI QR and payment status APIs.",
+    "architecture": "A 19-module Gradle project in Kotlin with Jetpack Compose, working with Spring Boot services and MySQL.",
+    "security": "Fingerprint and two-factor login, role-based access to payment screens and automatic session timeout.",
+    "engineeringChallenges": "Extended the API sandbox to simulate pending, duplicate and timed-out payments so failures can be tested safely.",
+    "outcomes": "Delivered AePS, DMT and UPI cash withdrawal flows with history, receipts and reports, covered by 200+ automated tests.",
+    "tags": [
+      "AePS",
+      "DMT",
+      "UPI",
+      "Android",
+      "Spring Boot"
+    ]
+  },
+  {
+    "id": "veylo-hrms",
+    "number": "02",
+    "title": "Veylo HRMS",
+    "subtitle": "Multi-tenant HRMS, backend and Android app",
+    "role": "Sole Creator",
+    "duration": "Nov 2026 – Present",
+    "category": "HRMS & Microservices",
+    "tagline": "A multi-tenant HRMS I designed and built from scratch for employees, attendance, leave, shifts, payroll and expenses.",
+    "stack": [
+      "Java 21",
+      "Spring Boot 3",
+      "Spring Cloud",
+      "MySQL",
+      "RabbitMQ",
+      "Flyway",
+      "Docker",
+      "Kotlin",
+      "Jetpack Compose"
+    ],
+    "metrics": [
+      {
+        "label": "Domain microservices",
+        "value": "17"
+      },
+      {
+        "label": "REST endpoints",
+        "value": "270+"
+      },
+      {
+        "label": "Backend tests",
+        "value": "500+"
+      },
+      {
+        "label": "Databases",
+        "value": "One per service"
+      }
+    ],
+    "previewType": "highlights",
+    "highlights": [
+      "Spring Cloud Gateway and Eureka",
+      "Transactional outbox and dead-letter queues",
+      "Face check-in with on-device liveness detection",
+      "GPS geofencing for attendance"
+    ],
+    "problem": "An HRMS must keep each company’s data separate while attendance, leave, shifts and payroll stay in step.",
+    "approach": "Split the product into domain microservices, each with its own MySQL database, communicating through RabbitMQ events.",
+    "architecture": "17 domain microservices behind Spring Cloud Gateway and Eureka, with Flyway migrations and Docker.",
+    "security": "AES-256-GCM encrypted face templates, on-device liveness detection and GPS geofencing for check-in.",
+    "engineeringChallenges": "Prevented lost or duplicate events using a transactional outbox, idempotent consumers and dead-letter queues.",
+    "outcomes": "270+ REST endpoints and 500+ backend tests, with builds, tests, secret scanning and vulnerability checks in GitHub Actions.",
+    "tags": [
+      "HRMS",
+      "Microservices",
+      "RabbitMQ",
+      "Android",
+      "Spring Cloud"
+    ]
+  },
+  {
     id: 'emerald-hrms',
-    number: '01',
+    number: '03',
     title: 'Enterprise HRMS Platform',
     subtitle: 'Centralized Human Resource & Enterprise Workforce Management Platform',
     role: 'Backend & Android Developer',
@@ -18,7 +136,6 @@ export const PROJECTS: ProjectCaseStudy[] = [
       { label: 'Architecture', value: 'Clean Multi-Module' },
     ],
     previewType: 'browser',
-    liveDemoUrl: 'https://raju-kumar-pandey-portfolio.vercel.app/',
     problem: 'Enterprise workforce management required a unified, tamper-proof backend capable of orchestrating multi-tier approvals, dynamic salary structures, attendance logging, and shift schedules with strict role separation between employees, managers, and system administrators.',
     approach: 'Engineered a secure multi-module Spring Boot backend architecture implementing stateless JWT authentication, role-based authorization, centralized exception handling, reusable validation components, DTO mapping, and standardized API response envelopes.',
     architecture: 'Clean multi-module Spring Boot architecture utilizing Spring Security filter chains, Spring Data JPA with dynamic Specifications for composite search queries, and HikariCP connection pooling connected to MySQL 8 with indexed relational tables.',
@@ -29,7 +146,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     id: 'emerald-prepaid-card',
-    number: '02',
+    number: '04',
     title: 'Enterprise Prepaid Card Management Platform',
     subtitle: 'Card Issuance, Lifecycle Management & Asynchronous Event Processing',
     role: 'Java Backend Developer',
@@ -44,7 +161,6 @@ export const PROJECTS: ProjectCaseStudy[] = [
       { label: 'Ledger Model', value: 'Double-Entry' },
     ],
     previewType: 'system',
-    liveDemoUrl: 'https://raju-kumar-pandey-portfolio.vercel.app/',
     problem: 'Prepaid card issuance and transaction processing require strict audit trails, real-time balance authorizations, third-party provider API integrations, and non-blocking asynchronous batch card provisioning for enterprise card lots.',
     approach: 'Designed event-driven processing using RabbitMQ for transaction notifications, approval workflows, and asynchronous communication between enterprise services. Integrated external prepaid card provider APIs with secure authentication and centralized error handling.',
     architecture: 'Spring Boot REST backend communicating via RabbitMQ direct exchanges and Dead Letter Queues (DLQ). Background worker listeners consume card lot provisioning tasks and persist state changes to MySQL with strict transaction rollback boundaries.',
@@ -55,7 +171,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     id: 'enterprise-android-apps',
-    number: '03',
+    number: '05',
     title: 'Enterprise Android Applications',
     subtitle: 'Native Mobile Client Suite for HRMS, Expense & Financial Platforms',
     role: 'Android Developer',
@@ -70,7 +186,6 @@ export const PROJECTS: ProjectCaseStudy[] = [
       { label: 'Design System', value: 'Material 3' },
     ],
     previewType: 'mobile',
-    liveDemoUrl: 'https://raju-kumar-pandey-portfolio.vercel.app/',
     problem: 'Mobile field employees and executives required high-performance, offline-resilient mobile applications for attendance check-ins, leave requests, expense receipt uploads, and real-time wallet tracking.',
     approach: 'Built reusable UI components following Material Design 3 guidelines. Integrated secure REST APIs, implemented offline validation, session management, and real-time data synchronization using Kotlin Coroutines and Retrofit 2.',
     architecture: 'MVVM architecture with Repository Pattern, ViewModel, LiveData, StateFlow, Coroutines, and Retrofit with OkHttp interceptors for automatic JWT token refresh and error handling.',
@@ -81,7 +196,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     id: 'nbfc-digital-lending',
-    number: '04',
+    number: '06',
     title: 'NBFC Digital Lending & Admin Platform',
     subtitle: 'Loan Application, KYC Verification & Credit Underwriting Platform',
     role: 'Backend & Android Developer',
@@ -96,7 +211,6 @@ export const PROJECTS: ProjectCaseStudy[] = [
       { label: 'Role Scopes', value: 'Multi-Tier RBAC' },
     ],
     previewType: 'browser',
-    liveDemoUrl: 'https://raju-kumar-pandey-portfolio.vercel.app/',
     problem: 'Lending workflows required rapid credit scoring, automated EMI calculations, Aadhaar/PAN KYC validation, and administrative oversight to prevent unauthorized loan disbursements.',
     approach: 'Engineered backend business logic for rule-based credit score assessments and mathematical EMI schedule generation, paired with an administrative dashboard and mobile client.',
     architecture: 'Decoupled Spring Boot microservices handling loan eligibility evaluation, document verification, and repayment ledger logging against MySQL 8.',

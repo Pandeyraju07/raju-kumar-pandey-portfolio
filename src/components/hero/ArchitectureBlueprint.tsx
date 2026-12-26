@@ -72,9 +72,9 @@ export const ArchitectureBlueprint: React.FC = () => {
         <div className="flex items-center gap-3 text-[11px] font-mono text-[var(--text-muted)]">
           <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)]">
             <Activity className="w-3 h-3 text-emerald-500" />
-            <span>P99: 28ms</span>
+            <span>Typical request flow</span>
           </span>
-          <span className="text-[var(--brand-accent)] font-semibold">LIVE TOPOLOGY</span>
+          <span className="text-[var(--brand-accent)] font-semibold">REFERENCE ARCHITECTURE</span>
         </div>
       </div>
 

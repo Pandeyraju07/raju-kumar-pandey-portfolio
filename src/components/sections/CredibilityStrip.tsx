@@ -3,8 +3,8 @@ import React from 'react';
 export const CredibilityStrip: React.FC = () => {
   const metrics = [
     { value: '100+', label: 'REST APIs SHIPPED' },
-    { value: '01+', label: 'YEARS ENGINEERING' },
-    { value: '300+', label: 'DSA PROBLEMS SOLVED' },
+    { value: '1.6+', label: 'YEARS ENGINEERING' },
+    { value: '17', label: 'VEYLO MICROSERVICES' },
     { value: '7.9', label: 'ACADEMIC CGPA' },
   ];
 

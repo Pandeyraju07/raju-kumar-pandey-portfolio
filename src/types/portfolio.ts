@@ -14,7 +14,8 @@ export interface ProjectCaseStudy {
   tagline: string;
   stack: string[];
   metrics: ProjectMetric[];
-  previewType: 'browser' | 'mobile' | 'system';
+  previewType: 'browser' | 'mobile' | 'system' | 'highlights';
+  highlights?: string[];
   liveDemoUrl?: string;
   githubUrl?: string;
   problem: string;
@@ -91,8 +92,6 @@ export interface RepoHighlight {
   name: string;
   description: string;
   url: string;
-  stars: number;
-  forks: number;
   language: string;
   tags: string[];
 }
